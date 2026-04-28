@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lectura de CSV en Python – Animación Didáctica</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .contenedor {
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    padding: 24px; max-width: 700px; width: 100%;
+  }
+  h1 { font-size: 18px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitulo { font-size: 13px; color: #6c7086; margin-bottom: 16px; }
+
+  .panel { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; }
+  .panel-header {
+    background: #f5f5f5; border-bottom: 1px solid #e0e0e0;
+    padding: 7px 12px; font-size: 12px; font-weight: 500;
+    color: #555; display: flex; align-items: center; gap: 6px;
+  }
+  .mac-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .panel-body { padding: 10px 12px; }
+
+  .csv-raw-line {
+    font-family: 'Courier New', monospace; font-size: 11.5px;
+    line-height: 2; color: #555; padding: 1px 6px;
+    border-radius: 4px; transition: background 0.4s;
+  }
+  .csv-raw-line.hl-header { background: #e3f2fd; color: #1565c0; font-weight: 700; }
+  .csv-raw-line.hl-row    { background: #fff9c4; }
+  .csv-raw-line.hl-done   { background: #e8f5e9; color: #2e7d32; }
+
+  #csv-table { width: 100%; border-collapse: collapse; font-family: 'Courier New', monospace; font-size: 11.5px; }
+  #csv-table th { padding: 5px 8px; text-align: left; font-size: 11px; border-bottom: 1.5px solid; font-weight: 700; }
+  #csv-table td { padding: 5px 8px; border-bottom: 1px solid #eee; transition: background 0.3s; }
+  .th-nombre { color: #1565c0; background: #e3f2fd; border-color: #90caf9; }
+  .th-edad   { color: #2e7d32; background: #e8f5e9; border-color: #a5d6a7; }
+  .th-nota   { color: #e65100; background: #fff3e0; border-color: #ffcc02; }
+  tr.tr-active td { background: #fff9c4; }
+  tr.tr-done   td { background: #e8f5e9; }
+
+  .transform-label { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+  .raw-box { font-family: 'Courier New', monospace; font-size: 12px; padding: 6px 10px; background: #fff8e1; border: 1px solid #ffe082; border-radius: 6px; }
+  .arrow-step { text-align: center; color: #aaa; font-size: 12px; margin: 5px 0; font-family: 'Courier New', monospace; }
+  .split-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .split-pill { padding: 3px 9px; border-radius: 12px; font-family: 'Courier New', monospace; font-size: 11px; font-weight: 700; border: 1.5px solid; }
+  .pn { background: #e3f2fd; color: #1565c0; border-color: #90caf9; }
+  .pe { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
+  .po { background: #fff3e0; color: #e65100; border-color: #ffcc02; }
+
+  .dict-box { font-family: 'Courier New', monospace; font-size: 11.5px; background: #1e1e2e; color: #cdd6f4; border-radius: 6px; padding: 8px 12px; line-height: 2; }
+  .dk  { color: #89b4fa; }
+  .dvn { color: #89dceb; }
+  .dve { color: #a6e3a1; }
+  .dvo { color: #fab387; }
+  .dp  { color: #6c7086; }
+
+  #codigo-box {
+    font-family: 'Courier New', 'Consolas', monospace; font-size: 13px;
+    background: #1e1e2e; color: #cdd6f4; border-radius: 10px;
+    padding: 14px 18px; margin: 10px 0; line-height: 2;
+    border: 1.5px solid #313244;
+  }
+  #codigo-box pre { margin:0; font-family:inherit; font-size:inherit; line-height:inherit; background:none; color:inherit; white-space:pre; }
+  .kw { color: #89b4fa; font-weight: 600; }
+  .co { color: #6c7086; }
+  .st { color: #a6e3a1; }
+  .fn { color: #cba6f7; }
+  .va { color: #f38ba8; }
+  .hl { border-radius: 4px; display: inline-block; width: 100%; padding: 1px 4px; transition: background 0.3s; }
+  .hl.active { background: #45475a; }
+
+  #output-log {
+    background: #0d1117; border-radius: 8px; padding: 10px 14px;
+    font-family: 'Courier New', monospace; font-size: 12px;
+    min-height: 56px; margin: 8px 0; border: 1px solid #21262d;
+  }
+  .out-label { color: #6c7086; font-size: 10px; margin-bottom: 5px; }
+  .out-line  { color: #58d68d; line-height: 1.9; }
+
+  #estado {
+    font-size: 12px; padding: 7px 14px; border-radius: 8px; margin: 6px 0;
+    text-align: center; transition: all 0.4s; border: 1px solid;
+    font-family: 'Courier New', monospace;
+  }
+  .e-idle   { background: #f5f5f5; color: #555; border-color: #ddd; }
+  .e-import { background: #f3e5f5; color: #6a1b9a; border-color: #ce93d8; }
+  .e-open   { background: #e3f2fd; color: #1565c0; border-color: #64b5f6; }
+  .e-header { background: #e8eaf6; color: #3949ab; border-color: #9fa8da; }
+  .e-row    { background: #e8f5e9; color: #2e7d32; border-color: #81c784; }
+  .e-done   { background: #fff3e0; color: #e65100; border-color: #ffb74d; }
+
+  #step-dots { display: flex; gap: 5px; justify-content: center; margin-bottom: 12px; align-items: center; }
+  .sdot { width: 8px; height: 8px; border-radius: 50%; background: #e0e0e0; transition: all 0.3s; border: 1px solid #ccc; }
+  .sdot.sdone   { background: #81c784; border-color: #66bb6a; }
+  .sdot.sactive { background: #42a5f5; border-color: #1e88e5; width: 10px; height: 10px; }
+  .step-label   { font-size: 11px; color: #aaa; margin-left: 8px; font-family: 'Courier New', monospace; }
+
+  #controles { display: flex; gap: 8px; margin-top: 10px; }
+  #controles button { flex: 1; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+  #btn-play { background: #1e88e5; color: #fff; border: none; }
+  #btn-play:hover:not(:disabled) { background: #1565c0; }
+  #btn-play:disabled { opacity: 0.5; cursor: not-allowed; }
+  #btn-step { background: transparent; border: 1px solid #bbb; color: #333; }
+  #btn-step:hover:not(:disabled) { background: #f0f0f0; }
+  #btn-step:disabled { opacity: 0.5; cursor: not-allowed; }
+  #btn-reset { background: transparent; border: 1px solid #bbb; color: #333; }
+  #btn-reset:hover { background: #f0f0f0; }
+
+  footer { text-align: center; font-size: 11px; color: #aaa; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <h1>Lectura de un archivo CSV en Python</h1>
+  <p class="subtitulo">Paso a paso: cómo <code>csv.DictReader</code> convierte cada fila en un diccionario.</p>
+
+  <div id="step-dots"></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="mac-dot" style="background:#e57373;"></span>
+        <span class="mac-dot" style="background:#ffb74d;"></span>
+        <span class="mac-dot" style="background:#81c784;"></span>
+        &nbsp; estudiantes.csv
+      </div>
+      <div class="panel-body">
+        <div id="csv-raw-view">
+          <div style="font-size:10px;color:#aaa;margin-bottom:5px;">Archivo de texto plano:</div>
+          <div id="raw-lines"></div>
+        </div>
+        <table id="csv-table" style="display:none;"></table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">Python procesa...</div>
+      <div class="panel-body" id="transform-box" style="min-height:160px;">
+        <div style="font-size:12px;color:#aaa;text-align:center;padding-top:55px;">Esperando inicio...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="codigo-box"><pre>
+<span id="l-import"><span class="hl"><span class="kw">import</span> csv</span></span>
+
+<span id="l-with"><span class="hl"><span class="kw">with</span> <span class="fn">open</span>(<span class="st">"estudiantes.csv"</span>, <span class="st">"r"</span>) <span class="kw">as</span> <span class="va">archivo</span>:</span></span>
+<span id="l-dr"><span class="hl">    <span class="va">lector</span> = <span class="fn">csv.DictReader</span>(<span class="va">archivo</span>)  <span class="co"># lee el header</span></span></span>
+<span id="l-for"><span class="hl">    <span class="kw">for</span> <span class="va">fila</span> <span class="kw">in</span> <span class="va">lector</span>:               <span class="co"># una fila = un dict</span></span></span>
+<span id="l-print"><span class="hl">        <span class="kw">print</span>(<span class="va">fila</span>[<span class="st">"nombre"</span>], <span class="va">fila</span>[<span class="st">"nota"</span>])</span></span>
+</pre></div>
+
+  <div id="output-log">
+    <div class="out-label">&gt;&gt;&gt; salida del programa</div>
+    <div id="out-lines"></div>
+  </div>
+
+  <div id="estado" class="e-idle">Presiona "Reproducir" o "Siguiente paso" para comenzar</div>
+
+  <div id="controles">
+    <button id="btn-play" onclick="togglePlay()">&#9654; Reproducir</button>
+    <button id="btn-step" onclick="nextStep()">Siguiente paso</button>
+    <button id="btn-reset" onclick="resetAll()">&#8635; Reiniciar</button>
+  </div>
+
+  <footer>Ejemplo educativo — lectura de CSV en Python con <code>csv.DictReader</code> · Nivel cero</footer>
+</div>
+
+<script>
+var HEADERS = ['nombre','edad','nota'];
+var ROWS = [['Ana','15','9.5'],['Carlos','16','8.2'],['Sofia','15','9.8'],['Luis','16','7.6']];
+var TOTAL = 9;
+var step = 0, playing = false, playInterval = null;
+var CODE_LINES = ['l-import','l-with','l-dr','l-for','l-print'];
+var STEP_LABELS = ['inicio','import csv','open()','DictReader','fila 1','fila 2','fila 3','fila 4','fin'];
+
+function initDots() {
+  var c = document.getElementById('step-dots'); c.innerHTML = '';
+  for (var i = 0; i < TOTAL; i++) {
+    var d = document.createElement('div'); d.className = 'sdot'; d.id = 'sd'+i; c.appendChild(d);
+  }
+  var sl = document.createElement('span'); sl.className = 'step-label'; sl.id = 'step-lbl';
+  sl.textContent = 'inicio'; c.appendChild(sl);
+}
+initDots();
+
+function updateDots(s) {
+  for (var i = 0; i < TOTAL; i++) {
+    var d = document.getElementById('sd'+i); if (!d) continue;
+    d.className = 'sdot' + (i < s ? ' sdone' : i === s ? ' sactive' : '');
+  }
+  var lbl = document.getElementById('step-lbl');
+  if (lbl) lbl.textContent = STEP_LABELS[s] || ('paso ' + s);
+}
+
+function setHL(id) {
+  CODE_LINES.forEach(function(l) {
+    var e = document.getElementById(l);
+    if (e) { var h = e.querySelector('.hl'); if (h) h.classList.remove('active'); }
+  });
+  if (id) {
+    var e = document.getElementById(id);
+    if (e) { var h = e.querySelector('.hl'); if (h) h.classList.add('active'); }
+  }
+}
+
+function setEstado(msg, cls) {
+  var e = document.getElementById('estado'); e.textContent = msg; e.className = cls;
+}
+
+function setTF(html) { document.getElementById('transform-box').innerHTML = html; }
+
+function buildRaw() {
+  var c = document.getElementById('raw-lines'); c.innerHTML = '';
+  var hl = document.createElement('div'); hl.className = 'csv-raw-line'; hl.id = 'rawH';
+  hl.textContent = HEADERS.join(','); c.appendChild(hl);
+  ROWS.forEach(function(r, i) {
+    var d = document.createElement('div'); d.className = 'csv-raw-line'; d.id = 'rawR'+i;
+    d.textContent = r.join(','); c.appendChild(d);
+  });
+}
+buildRaw();
+
+function buildTable() {
+  var t = document.getElementById('csv-table'); t.innerHTML = '';
+  var thead = document.createElement('thead');
+  var tr = document.createElement('tr');
+  var thCls = ['th-nombre','th-edad','th-nota'];
+  HEADERS.forEach(function(h, i) {
+    var th = document.createElement('th'); th.className = thCls[i]; th.textContent = h; tr.appendChild(th);
+  });
+  thead.appendChild(tr); t.appendChild(thead);
+  var tbody = document.createElement('tbody');
+  ROWS.forEach(function(r, i) {
+    var row = document.createElement('tr'); row.id = 'tr'+i;
+    r.forEach(function(v) {
+      var td = document.createElement('td');
+      td.style.fontFamily = "'Courier New',monospace"; td.style.fontSize = '11.5px';
+      td.textContent = v; row.appendChild(td);
+    });
+    tbody.appendChild(row);
+  });
+  t.appendChild(tbody);
+}
+
+function highlightTR(idx) {
+  for (var i = 0; i < ROWS.length; i++) {
+    var row = document.getElementById('tr'+i); if (!row) continue;
+    row.className = (i === idx ? 'tr-active' : i < idx ? 'tr-done' : '');
+  }
+}
+
+function addOut(text) {
+  var el = document.createElement('div'); el.className = 'out-line'; el.textContent = text;
+  document.getElementById('out-lines').appendChild(el);
+}
+
+function makeRowTF(ri) {
+  var row = ROWS[ri];
+  var tColors = ['#1565c0','#2e7d32','#e65100'];
+  var coloredRaw = '';
+  row.forEach(function(v, i) {
+    if (i > 0) coloredRaw += '<span style="color:#aaa">,</span>';
+    coloredRaw += '<span style="color:'+tColors[i]+';font-weight:700">'+v+'</span>';
+  });
+  return '<div class="transform-label">Texto crudo de la fila:</div>'
+    + '<div class="raw-box" style="margin-bottom:6px;">'+coloredRaw+'</div>'
+    + '<div class="arrow-step">&#8595; &nbsp;Python separa por comas&nbsp; &#8595;</div>'
+    + '<div class="transform-label">Valores separados:</div>'
+    + '<div class="split-row" style="margin-bottom:6px;">'
+    + '<span class="split-pill pn">"'+row[0]+'"</span>'
+    + '<span class="split-pill pe">"'+row[1]+'"</span>'
+    + '<span class="split-pill po">"'+row[2]+'"</span>'
+    + '</div>'
+    + '<div class="arrow-step">&#8595; &nbsp;DictReader combina con el header&nbsp; &#8595;</div>'
+    + '<div class="transform-label">fila = diccionario:</div>'
+    + '<div class="dict-box">{'
+    + '<br>&nbsp;&nbsp;<span class="dk">"nombre"</span><span class="dp">: </span><span class="dvn">"'+row[0]+'"</span><span class="dp">,</span>'
+    + '<br>&nbsp;&nbsp;<span class="dk">"edad"</span><span class="dp">&nbsp;&nbsp;: </span><span class="dve">"'+row[1]+'"</span><span class="dp">,</span>'
+    + '<br>&nbsp;&nbsp;<span class="dk">"nota"</span><span class="dp">&nbsp;&nbsp;: </span><span class="dvo">"'+row[2]+'"</span>'
+    + '<br>}</div>';
+}
+
+function applyStep(s) {
+  updateDots(s);
+  setHL(null);
+
+  if (s === 0) {
+    setEstado('Presiona "Reproducir" o "Siguiente paso" para comenzar', 'e-idle');
+    setTF('<div style="font-size:12px;color:#aaa;text-align:center;padding-top:55px;">Esperando inicio...</div>');
+  }
+  else if (s === 1) {
+    setHL('l-import');
+    setEstado('import csv — cargamos la libreria estandar de Python para leer archivos CSV', 'e-import');
+    setTF('<div class="transform-label">Modulo cargado</div>'
+      + '<div style="background:#f9f4ff;border-radius:8px;border:1px solid #e1bee7;padding:12px;margin-top:6px;font-size:12px;color:#444;line-height:1.9;">'
+      + '<b style="font-family:monospace;color:#6a1b9a">csv</b> es una libreria <b>incluida en Python</b>.<br>'
+      + 'No necesitas instalarla con pip.<br><br>'
+      + '<span style="font-family:monospace;font-size:11px;color:#888"># solo importar y listo</span>'
+      + '</div>');
+  }
+  else if (s === 2) {
+    setHL('l-with');
+    setEstado('open() abre el archivo. El bloque "with" garantiza que se cerrara automaticamente al terminar.', 'e-open');
+    setTF('<div class="transform-label">Conexion al archivo abierta</div>'
+      + '<div style="background:#e3f2fd;border-radius:8px;border:1px solid #64b5f6;padding:12px;margin-top:6px;font-size:12px;line-height:1.9;color:#444;">'
+      + '<span style="font-family:monospace;color:#1565c0">open("estudiantes.csv", <b>"r"</b>)</span><br>'
+      + '&nbsp;&nbsp; <b>"r"</b> = modo lectura (read)<br>'
+      + '&nbsp;&nbsp; <b>archivo</b> = referencia al archivo<br><br>'
+      + '<span style="font-size:11px;color:#888">El bloque <b>with</b> cierra el archivo solo,<br>incluso si ocurre un error. Buena practica.</span>'
+      + '</div>');
+  }
+  else if (s === 3) {
+    setHL('l-dr');
+    setEstado('csv.DictReader lee la primera fila (header) y la usara como llaves de cada diccionario.', 'e-header');
+    var rawH = document.getElementById('rawH');
+    if (rawH) rawH.classList.add('hl-header');
+    setTF('<div class="transform-label">Header leido (primera fila):</div>'
+      + '<div class="raw-box" style="margin-bottom:8px;">'
+      + '<span style="color:#1565c0;font-weight:700">nombre</span><span style="color:#aaa">,</span>'
+      + '<span style="color:#2e7d32;font-weight:700">edad</span><span style="color:#aaa">,</span>'
+      + '<span style="color:#e65100;font-weight:700">nota</span>'
+      + '</div>'
+      + '<div class="arrow-step">&#8595; &nbsp;se convierten en las llaves (keys)&nbsp; &#8595;</div>'
+      + '<div class="split-row" style="margin-bottom:8px;">'
+      + '<span class="split-pill pn">"nombre"</span>'
+      + '<span class="split-pill pe">"edad"</span>'
+      + '<span class="split-pill po">"nota"</span>'
+      + '</div>'
+      + '<div style="font-size:10.5px;color:#aaa;margin-top:4px;">Cada fila siguiente sera un diccionario con estas llaves.</div>');
+    setTimeout(function() {
+      buildTable();
+      document.getElementById('csv-raw-view').style.display = 'none';
+      document.getElementById('csv-table').style.display = 'table';
+    }, 700);
+  }
+  else if (s >= 4 && s <= 7) {
+    var ri = s - 4;
+    setHL('l-for');
+    highlightTR(ri);
+    setEstado('Iteracion '+(ri+1)+' de 4 — fila = { nombre: "'+ROWS[ri][0]+'", edad: "'+ROWS[ri][1]+'", nota: "'+ROWS[ri][2]+'" }', 'e-row');
+    setTF(makeRowTF(ri));
+    setTimeout(function() {
+      setHL('l-print');
+      addOut(ROWS[ri][0] + '   nota: ' + ROWS[ri][2]);
+    }, 800);
+  }
+  else if (s === 8) {
+    for (var i = 0; i < ROWS.length; i++) {
+      var trow = document.getElementById('tr'+i); if (trow) trow.className = 'tr-done';
+    }
+    setHL('l-with');
+    setEstado('Lectura completa. El bloque "with" cierra el archivo automaticamente.', 'e-done');
+    setTF('<div style="text-align:center;padding:18px 10px;">'
+      + '<div style="display:inline-block;background:#e8f5e9;color:#2e7d32;padding:5px 18px;border-radius:20px;font-weight:600;font-size:13px;border:1px solid #a5d6a7;margin-bottom:12px;">Completado</div>'
+      + '<div style="font-size:12px;color:#555;line-height:2;">'
+      + '4 filas leidas y procesadas<br>'
+      + 'El bloque <b>with</b> cerro el archivo<br>'
+      + 'sin que lo pidieras explicitamente.'
+      + '</div></div>');
+    stopPlay();
+    document.getElementById('btn-play').disabled = true;
+    document.getElementById('btn-step').disabled = true;
+  }
+}
+
+function nextStep() {
+  if (step >= TOTAL - 1) return;
+  step++;
+  applyStep(step);
+}
+
+function togglePlay() {
+  if (playing) stopPlay(); else startPlay();
+}
+
+function startPlay() {
+  if (step >= TOTAL - 1) return;
+  playing = true;
+  document.getElementById('btn-play').textContent = '⏸ Pausar';
+  document.getElementById('btn-step').disabled = true;
+  playInterval = setInterval(function() {
+    if (step >= TOTAL - 1) { stopPlay(); return; }
+    step++; applyStep(step);
+  }, 2000);
+}
+
+function stopPlay() {
+  playing = false; clearInterval(playInterval);
+  document.getElementById('btn-play').textContent = '▶ Reproducir';
+  if (step < TOTAL - 1) document.getElementById('btn-step').disabled = false;
+}
+
+function resetAll() {
+  stopPlay(); step = 0;
+  document.getElementById('btn-play').textContent = '▶ Reproducir';
+  document.getElementById('btn-play').disabled = false;
+  document.getElementById('btn-step').disabled = false;
+  document.getElementById('out-lines').innerHTML = '';
+  document.getElementById('csv-raw-view').style.display = 'block';
+  document.getElementById('csv-table').style.display = 'none';
+  buildRaw(); initDots(); applyStep(0);
+}
+
+applyStep(0);
+</script>
+</body>
+</html>
