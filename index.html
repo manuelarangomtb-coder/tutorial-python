@@ -35,6 +35,7 @@
       <li data-target="lesson-2"><span class="nav-num">2</span> Operadores</li>
       <li data-target="lesson-3"><span class="nav-num">3</span> Condicionales</li>
       <li data-target="lesson-4"><span class="nav-num">4</span> Bucles</li>
+      <li data-target="lesson-animaciones"><span class="nav-num">🎬</span> Animaciones</li>
       <li data-target="lesson-5"><span class="nav-num">5</span> Listas</li>
       <li data-target="lesson-6"><span class="nav-num">6</span> Diccionarios</li>
       <li data-target="lesson-7"><span class="nav-num">7</span> Strings</li>
@@ -500,6 +501,47 @@ print(veteranos)  # debe imprimir 4</textarea>
 
       <div class="pager">
         <button class="btn ghost" data-go="lesson-3">← Anterior</button>
+        <button class="btn primary" data-go="lesson-animaciones">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ ANIMACIONES ============ -->
+    <section id="lesson-animaciones" class="lesson">
+      <span class="lesson-tag">🎬 Animaciones</span>
+      <h1>Animaciones de bucles en acción</h1>
+      <p>A veces los ciclos son más fáciles de entender cuando los <strong>ves moverse</strong>. Aquí tienes tres animaciones interactivas que ilustran lo que aprendiste en la lección de bucles. Pulsa los botones de cada una para ejecutar el ciclo paso a paso.</p>
+
+      <div class="card info">
+        <div class="card-title">🚲 Animación 1 · <code>for</code> con 30 vueltas</div>
+        <p>Una bicicleta da 30 vueltas de 1 km. Observa cómo el contador <code>i</code> avanza en cada iteración del <code>for</code>.</p>
+        <iframe src="animaciones/ciclo_for_bicicleta_30vueltas.html" style="width:100%;height:540px;border:1px solid rgba(255,255,255,0.10);border-radius:12px;background:#fff;" loading="lazy" title="Ciclo for con bicicleta"></iframe>
+        <p style="margin-top:8px;"><a href="animaciones/ciclo_for_bicicleta_30vueltas.html" target="_blank" style="color:var(--accent-2);">Abrir en pestaña nueva ↗</a></p>
+      </div>
+
+      <div class="card info">
+        <div class="card-title">🍎 Animación 2 · <code>for</code> recorriendo una lista de frutas</div>
+        <p>Recorrer una lista con <code>for</code> es como ir tomando uno por uno cada elemento. Aquí lo ves visualmente con frutas.</p>
+        <iframe src="animaciones/ciclo_for_lista_frutas.html" style="width:100%;height:540px;border:1px solid rgba(255,255,255,0.10);border-radius:12px;background:#fff;" loading="lazy" title="Ciclo for con lista de frutas"></iframe>
+        <p style="margin-top:8px;"><a href="animaciones/ciclo_for_lista_frutas.html" target="_blank" style="color:var(--accent-2);">Abrir en pestaña nueva ↗</a></p>
+      </div>
+
+      <div class="card info">
+        <div class="card-title">🔁 Animación 3 · <code>while</code> con bicicleta</div>
+        <p>El <code>while</code> repite mientras una condición sea verdadera. Aquí la bicicleta sigue rodando hasta que se cumple la condición de parada.</p>
+        <iframe src="animaciones/ciclo_while_bicicleta.html" style="width:100%;height:540px;border:1px solid rgba(255,255,255,0.10);border-radius:12px;background:#fff;" loading="lazy" title="Ciclo while con bicicleta"></iframe>
+        <p style="margin-top:8px;"><a href="animaciones/ciclo_while_bicicleta.html" target="_blank" style="color:var(--accent-2);">Abrir en pestaña nueva ↗</a></p>
+      </div>
+
+      <div class="card tip">
+        <div class="card-title">💡 ¿Cuándo usar <code>for</code> y cuándo <code>while</code>?</div>
+        <ul>
+          <li><strong><code>for</code></strong>: cuando sabes <em>cuántas veces</em> repetir o tienes una colección que recorrer (lista, rango, diccionario).</li>
+          <li><strong><code>while</code></strong>: cuando repites <em>mientras</em> una condición sea verdadera y no sabes de antemano cuántas iteraciones tomará.</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-4">← Anterior</button>
         <button class="btn primary" data-go="lesson-5">Siguiente →</button>
       </div>
     </section>
@@ -576,7 +618,7 @@ print(caros)  # [250000, 320000, 180000]</textarea>
       </div>
 
       <div class="pager">
-        <button class="btn ghost" data-go="lesson-4">← Anterior</button>
+        <button class="btn ghost" data-go="lesson-animaciones">← Anterior</button>
         <button class="btn primary" data-go="lesson-6">Siguiente →</button>
       </div>
     </section>

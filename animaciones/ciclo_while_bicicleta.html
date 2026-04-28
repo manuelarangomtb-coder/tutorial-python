@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciclo While en Python – Niña en Bicicleta</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .contenedor {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    padding: 24px;
+    max-width: 680px;
+    width: 100%;
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+  }
+  .subtitulo {
+    font-size: 13px;
+    color: #6c7086;
+    margin-bottom: 16px;
+  }
+
+  #escena {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    background: #87ceeb;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  #pasto { position: absolute; bottom: 0; width: 100%; height: 80px; background: #4caf50; }
+  #camino { position: absolute; bottom: 20px; width: 100%; height: 30px; background: #8d6e63; }
+  #arbol1, #arbol2, #arbol3 { position: absolute; bottom: 80px; }
+  .tronco { width: 12px; height: 50px; background: #795548; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+  .copa { width: 60px; height: 70px; background: #388e3c; border-radius: 50% 50% 40% 40%; position: absolute; top: -50px; left: 50%; transform: translateX(-50%); }
+  #sol { position: absolute; top: 20px; left: 40px; width: 50px; height: 50px; background: #fdd835; border-radius: 50%; }
+  .nube { position: absolute; background: #eceff1; border-radius: 50px; opacity: 0.85; }
+  #ciclista-wrap { position: absolute; bottom: 48px; left: 60px; }
+
+  #codigo-box {
+    font-family: 'Courier New', 'Consolas', monospace;
+    font-size: 13px;
+    background: #1e1e2e;
+    color: #cdd6f4;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    line-height: 1.8;
+    border: 1.5px solid #313244;
+  }
+  .kw { color: #89b4fa; font-weight: 600; }
+  .co { color: #6c7086; }
+  .st { color: #a6e3a1; }
+  .nu { color: #fab387; }
+  .hl { background: transparent; border-radius: 4px; display: inline-block; width: 100%; padding: 2px 4px; transition: background 0.3s; }
+  .hl.active { background: #45475a; }
+
+  #marcadores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .card {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+  .card-label { font-size: 12px; color: #666; margin-bottom: 4px; }
+  .card-val { font-size: 22px; font-weight: 600; color: #1a1a2e; }
+  .card-sub { font-size: 11px; color: #999; }
+
+  .barra-wrap {
+    background: #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 10px;
+    margin: 8px 0;
+  }
+  #barra-km { height: 100%; background: #42a5f5; transition: width 0.5s; border-radius: 8px; width: 0%; }
+  #barra-t2 { height: 100%; background: #ef9a9a; transition: width 0.5s; border-radius: 8px; width: 0%; }
+
+  #estado-while {
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin: 8px 0;
+    text-align: center;
+    transition: all 0.4s;
+    border: 1px solid #e0e0e0;
+  }
+  .estado-corriendo { background: #e8f5e9; color: #2e7d32; border-color: #81c784; }
+  .estado-fin { background: #fff3e0; color: #e65100; border-color: #ffb74d; }
+
+  #controles { display: flex; gap: 8px; margin-top: 12px; }
+  #controles button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  #btn-start { background: #42a5f5; color: #fff; border: none; }
+  #btn-start:hover:not(:disabled) { background: #1e88e5; }
+  #btn-start:disabled { opacity: 0.5; cursor: not-allowed; }
+  #btn-reset { background: transparent; border: 1px solid #bbb; color: #333; }
+  #btn-reset:hover { background: #f0f0f0; }
+
+  #mensaje-final {
+    display: none;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 8px 0;
+    background: #fff8e1;
+    color: #e65100;
+    border: 1px solid #ffb74d;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <h1>El ciclo <code>while</code> en Python</h1>
+  <p class="subtitulo">Una niña pedalea hasta completar 30 km <strong>o</strong> 1 hora — lo que ocurra primero.</p>
+
+  <div id="escena">
+    <div id="sol"></div>
+    <div class="nube" style="top:30px;left:120px;width:90px;height:28px;"></div>
+    <div class="nube" style="top:18px;left:220px;width:60px;height:20px;"></div>
+    <div class="nube" style="top:45px;left:400px;width:80px;height:24px;"></div>
+    <div id="arbol1" style="left:30px">
+      <div style="position:relative;width:60px;height:120px;">
+        <div class="copa"></div><div class="tronco"></div>
+      </div>
+    </div>
+    <div id="arbol2" style="left:260px">
+      <div style="position:relative;width:60px;height:120px;">
+        <div class="copa"></div><div class="tronco"></div>
+      </div>
+    </div>
+    <div id="arbol3" style="right:40px">
+      <div style="position:relative;width:60px;height:120px;">
+        <div class="copa" style="background:#2e7d32;width:70px;height:80px;"></div>
+        <div class="tronco"></div>
+      </div>
+    </div>
+    <div id="camino"></div>
+    <div id="pasto"></div>
+    <div id="ciclista-wrap">
+      <svg id="ciclista" width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <circle id="rueda-tras" cx="18" cy="70" r="16" fill="none" stroke="#333" stroke-width="3"/>
+        <circle id="rueda-del" cx="72" cy="70" r="16" fill="none" stroke="#333" stroke-width="3"/>
+        <line id="rayo1" x1="18" y1="54" x2="18" y2="86" stroke="#555" stroke-width="1.5"/>
+        <line id="rayo2" x1="2" y1="70" x2="34" y2="70" stroke="#555" stroke-width="1.5"/>
+        <line id="rayo3" x1="72" y1="54" x2="72" y2="86" stroke="#555" stroke-width="1.5"/>
+        <line id="rayo4" x1="56" y1="70" x2="88" y2="70" stroke="#555" stroke-width="1.5"/>
+        <polygon points="18,70 45,50 72,70" fill="#e53935" stroke="#b71c1c" stroke-width="1"/>
+        <line x1="45" y1="50" x2="55" y2="38" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+        <line x1="55" y1="38" x2="65" y2="44" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="pedal-a" cx="45" cy="50" r="3" fill="#ffd600"/>
+        <circle id="pedal-b" cx="45" cy="50" r="3" fill="#ffd600"/>
+        <circle cx="52" cy="22" r="10" fill="#ffcc80" stroke="#e65100" stroke-width="1.5"/>
+        <rect x="44" y="18" width="16" height="8" rx="4" fill="#e91e63"/>
+        <line x1="52" y1="32" x2="55" y2="38" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="55" y1="38" x2="45" y2="50" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="45" y1="50" x2="38" y2="62" stroke="#1a237e" stroke-width="2.5" stroke-linecap="round"/>
+        <line id="brazo-izq" x1="55" y1="38" x2="48" y2="46" stroke="#5d4037" stroke-width="2" stroke-linecap="round"/>
+        <line id="brazo-der" x1="48" y1="46" x2="65" y2="44" stroke="#5d4037" stroke-width="2" stroke-linecap="round"/>
+        <line id="pie-der" x1="45" y1="50" x2="52" y2="62" stroke="#1a237e" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="estado-while" class="estado-corriendo">⏳ Esperando que empieces...</div>
+
+  <div id="codigo-box">
+    <span class="co"># Variables iniciales</span><br>
+    <span id="l-km"><span class="hl">km_recorridos = <span class="nu">0</span></span></span><br>
+    <span id="l-t"><span class="hl">tiempo = <span class="nu">0</span></span></span><br><br>
+    <span id="l-while"><span class="hl"><span class="kw">while</span> km_recorridos &lt; <span class="nu">30</span> <span class="kw">and</span> tiempo &lt; <span class="nu">60</span>:</span></span><br>
+    &nbsp;&nbsp;<span id="l-pedalear"><span class="hl">pedalear()</span></span><br>
+    &nbsp;&nbsp;<span id="l-sumkm"><span class="hl">km_recorridos += <span class="nu">0.5</span></span></span><br>
+    &nbsp;&nbsp;<span id="l-sumt"><span class="hl">tiempo += <span class="nu">1</span></span></span><br><br>
+    <span id="l-fin"><span class="hl"><span class="kw">print</span>(<span class="st">"¡Llegaste a la meta!"</span>)</span></span>
+  </div>
+
+  <div id="marcadores">
+    <div class="card">
+      <div class="card-label">Distancia</div>
+      <div class="card-val" id="disp-km">0.0 km</div>
+      <div class="card-sub">Meta: 30 km</div>
+      <div class="barra-wrap"><div id="barra-km"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Tiempo</div>
+      <div class="card-val" id="disp-t">0 min</div>
+      <div class="card-sub">Límite: 60 min</div>
+      <div class="barra-wrap"><div id="barra-t2"></div></div>
+    </div>
+  </div>
+
+  <div id="mensaje-final"></div>
+
+  <div id="controles">
+    <button id="btn-start" onclick="startCiclo()">▶ Pedalear</button>
+    <button id="btn-reset" onclick="resetCiclo()">↺ Reiniciar</button>
+  </div>
+
+  <footer>Ejemplo educativo — ciclo <code>while</code> en Python · Nivel cero</footer>
+</div>
+
+<script>
+var km = 0, mins = 0;
+var corriendo = false;
+var intervalo = null;
+var animFrame = null;
+var lineas = ['l-km','l-t','l-while','l-pedalear','l-sumkm','l-sumt'];
+
+function setHL(id) {
+  lineas.forEach(function(l) {
+    var el = document.getElementById(l).querySelector('.hl');
+    if (el) el.classList.remove('active');
+  });
+  if (id) {
+    var el2 = document.getElementById(id).querySelector('.hl');
+    if (el2) el2.classList.add('active');
+  }
+}
+
+function startCiclo() {
+  if (corriendo) return;
+  corriendo = true;
+  document.getElementById('btn-start').disabled = true;
+  rodarAnimacion();
+  intervalo = setInterval(tick, 600);
+}
+
+function tick() {
+  if (km >= 30 || mins >= 60) {
+    clearInterval(intervalo);
+    corriendo = false;
+    cancelAnimationFrame(animFrame);
+    setHL('l-fin');
+    var razon = km >= 30 ? " recorrió 30 km" : " pedaleó 60 minutos";
+    document.getElementById('estado-while').className = 'estado-fin';
+    document.getElementById('estado-while').textContent = "CONDICIÓN FALSA → el while termina";
+    var mf = document.getElementById('mensaje-final');
+    mf.style.display = 'block';
+    mf.textContent = "La niña" + razon + " — print() se ejecuta";
+    return;
+  }
+
+  setHL('l-while');
+  document.getElementById('estado-while').className = 'estado-corriendo';
+  document.getElementById('estado-while').textContent = "CONDICIÓN TRUE → entra al while";
+
+  setTimeout(function() {
+    setHL('l-pedalear');
+    document.getElementById('estado-while').textContent = "pedalear() → moviendo piernas";
+  }, 150);
+
+  setTimeout(function() {
+    setHL('l-sumkm');
+    km = parseFloat((km + 0.5).toFixed(1));
+    document.getElementById('disp-km').textContent = km.toFixed(1) + ' km';
+    document.getElementById('barra-km').style.width = Math.min(km / 30 * 100, 100) + '%';
+  }, 300);
+
+  setTimeout(function() {
+    setHL('l-sumt');
+    mins += 1;
+    document.getElementById('disp-t').textContent = mins + ' min';
+    document.getElementById('barra-t2').style.width = Math.min(mins / 60 * 100, 100) + '%';
+  }, 450);
+}
+
+function rodarAnimacion() {
+  var wrap = document.getElementById('ciclista-wrap');
+  var ang = 0;
+
+  function frame() {
+    if (!corriendo) return;
+    ang += 6;
+
+    var r1x = 18 + 12 * Math.sin(ang * Math.PI / 180);
+    var r1y = 70 - 12 * Math.cos(ang * Math.PI / 180);
+    var r2x = 18 - 12 * Math.sin(ang * Math.PI / 180);
+    var r2y = 70 + 12 * Math.cos(ang * Math.PI / 180);
+    document.getElementById('rayo1').setAttribute('x1', r1x);
+    document.getElementById('rayo1').setAttribute('y1', r1y);
+    document.getElementById('rayo1').setAttribute('x2', r2x);
+    document.getElementById('rayo1').setAttribute('y2', r2y);
+
+    var d1x = 72 + 12 * Math.sin((ang + 30) * Math.PI / 180);
+    var d1y = 70 - 12 * Math.cos((ang + 30) * Math.PI / 180);
+    var d2x = 72 - 12 * Math.sin((ang + 30) * Math.PI / 180);
+    var d2y = 70 + 12 * Math.cos((ang + 30) * Math.PI / 180);
+    document.getElementById('rayo3').setAttribute('x1', d1x);
+    document.getElementById('rayo3').setAttribute('y1', d1y);
+    document.getElementById('rayo3').setAttribute('x2', d2x);
+    document.getElementById('rayo3').setAttribute('y2', d2y);
+
+    var pAx = 45 + 8 * Math.sin(ang * Math.PI / 180);
+    var pAy = 50 + 8 * Math.cos(ang * Math.PI / 180);
+    var pBx = 45 - 8 * Math.sin(ang * Math.PI / 180);
+    var pBy = 50 - 8 * Math.cos(ang * Math.PI / 180);
+    document.getElementById('pedal-a').setAttribute('cx', pAx);
+    document.getElementById('pedal-a').setAttribute('cy', pAy);
+    document.getElementById('pedal-b').setAttribute('cx', pBx);
+    document.getElementById('pedal-b').setAttribute('cy', pBy);
+
+    document.getElementById('pie-der').setAttribute('x1', pAx);
+    document.getElementById('pie-der').setAttribute('y1', pAy);
+    document.getElementById('pie-der').setAttribute('x2', pAx + 4);
+    document.getElementById('pie-der').setAttribute('y2', pAy + 12);
+
+    var bobY = 2 * Math.sin(ang * 2 * Math.PI / 180);
+    wrap.style.transform = 'translateY(' + bobY + 'px)';
+
+    animFrame = requestAnimationFrame(frame);
+  }
+  animFrame = requestAnimationFrame(frame);
+
+  var arboles = [document.getElementById('arbol1'), document.getElementById('arbol2'), document.getElementById('arbol3')];
+  var posArboles = [30, 260, 580];
+  var velArboles = [2.5, 2, 1.5];
+
+  function moverArboles() {
+    if (!corriendo) return;
+    for (var i = 0; i < arboles.length; i++) {
+      posArboles[i] -= velArboles[i];
+      if (posArboles[i] < -80) posArboles[i] = 700;
+      if (i === 2) {
+        arboles[i].style.left = 'auto';
+        arboles[i].style.right = (680 - posArboles[i]) + 'px';
+      } else {
+        arboles[i].style.left = posArboles[i] + 'px';
+      }
+    }
+    requestAnimationFrame(moverArboles);
+  }
+  requestAnimationFrame(moverArboles);
+}
+
+function resetCiclo() {
+  clearInterval(intervalo);
+  cancelAnimationFrame(animFrame);
+  corriendo = false;
+  km = 0; mins = 0;
+  document.getElementById('disp-km').textContent = '0.0 km';
+  document.getElementById('disp-t').textContent = '0 min';
+  document.getElementById('barra-km').style.width = '0%';
+  document.getElementById('barra-t2').style.width = '0%';
+  document.getElementById('estado-while').className = 'estado-corriendo';
+  document.getElementById('estado-while').textContent = '⏳ Esperando que empieces...';
+  document.getElementById('mensaje-final').style.display = 'none';
+  document.getElementById('btn-start').disabled = false;
+  setHL(null);
+}
+</script>
+</body>
+</html>

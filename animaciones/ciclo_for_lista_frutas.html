@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciclo For con Lista – Python</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .contenedor {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    padding: 24px;
+    max-width: 680px;
+    width: 100%;
+  }
+  h1 { font-size: 18px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitulo { font-size: 13px; color: #6c7086; margin-bottom: 16px; }
+
+  #escena {
+    width: 100%; height: 240px; position: relative;
+    overflow: hidden; background: #87ceeb; border-radius: 12px; margin-bottom: 12px;
+  }
+  #pasto  { position: absolute; bottom: 0; width: 100%; height: 65px; background: #4caf50; }
+  #camino { position: absolute; bottom: 16px; width: 100%; height: 26px; background: #8d6e63; }
+  .tronco { width: 10px; height: 44px; background: #795548; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+  .copa   { width: 55px; height: 65px; background: #388e3c; border-radius: 50% 50% 40% 40%; position: absolute; top: -46px; left: 50%; transform: translateX(-50%); }
+  #sol    { position: absolute; top: 14px; left: 30px; width: 40px; height: 40px; background: #fdd835; border-radius: 50%; }
+  .nube   { position: absolute; background: #eceff1; border-radius: 50px; opacity: 0.88; }
+  #ciclista-wrap { position: absolute; bottom: 40px; left: 50px; }
+
+  .fruta-item {
+    position: absolute; bottom: 40px;
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: opacity 0.4s; text-align: center; line-height: 1.1;
+  }
+
+  #burbuja {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    border-radius: 10px; padding: 5px 14px; font-size: 12px;
+    font-family: 'Courier New', monospace; color: #fff;
+    border: 1px solid rgba(255,255,255,0.3); white-space: nowrap; display: none;
+  }
+
+  #codigo-box {
+    font-family: 'Courier New', 'Consolas', monospace; font-size: 13.5px;
+    background: #1e1e2e; color: #cdd6f4; border-radius: 10px;
+    padding: 16px 20px; margin: 10px 0; line-height: 2;
+    border: 1.5px solid #313244;
+  }
+  #codigo-box pre { margin:0; font-family:inherit; font-size:inherit; line-height:inherit; background:none; color:inherit; white-space:pre; }
+  .kw { color: #89b4fa; font-weight: 600; }
+  .co { color: #6c7086; }
+  .st { color: #a6e3a1; }
+  .fn { color: #cba6f7; }
+  .va { color: #f38ba8; }
+  .hl { border-radius: 4px; display: inline-block; width: 100%; padding: 1px 4px; transition: background 0.3s; }
+  .hl.active { background: #45475a; }
+
+  #lista-visual {
+    display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap;
+    padding: 10px 12px; background: #f5f5f5;
+    border-radius: 10px; border: 1px solid #e0e0e0; align-items: center;
+  }
+  .lv-label { font-size: 12px; color: #666; font-family: 'Courier New', monospace; margin-right: 4px; }
+  .lv-item {
+    padding: 4px 10px; border-radius: 20px; font-size: 12px;
+    font-family: 'Courier New', monospace; font-weight: 600; border: 1.5px solid;
+    transition: all 0.3s;
+  }
+  .lv-item.pendiente { background: #f5f5f5; color: #888; border-color: #ccc; }
+  .lv-item.actual    { background: #ffd600; color: #333; border-color: #f9a825; transform: scale(1.1); }
+  .lv-item.hecho     { background: #ab47bc; color: #fff; border-color: #7b1fa2; }
+
+  #var-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+  .card {
+    background: #f8f9fa; border: 1px solid #e0e0e0;
+    border-radius: 10px; padding: 8px 12px; text-align: center;
+  }
+  .card-label { font-size: 11px; color: #666; margin-bottom: 3px; }
+  .card-val   { font-size: 16px; font-weight: 600; font-family: 'Courier New', monospace; color: #1a1a2e; }
+
+  #estado-for {
+    font-size: 12px; font-family: 'Courier New', monospace; padding: 7px 14px;
+    border-radius: 8px; margin: 6px 0; text-align: center;
+    transition: all 0.4s; border: 1px solid #e0e0e0;
+  }
+  .estado-corriendo { background: #e8f5e9; color: #2e7d32; border-color: #81c784; }
+  .estado-fin       { background: #e3f2fd; color: #1565c0; border-color: #64b5f6; }
+
+  #controles { display: flex; gap: 8px; margin-top: 10px; }
+  #controles button { flex: 1; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+  #btn-start { background: #ab47bc; color: #fff; border: none; }
+  #btn-start:hover:not(:disabled) { background: #8e24aa; }
+  #btn-start:disabled { opacity: 0.5; cursor: not-allowed; }
+  #btn-reset { background: transparent; border: 1px solid #bbb; color: #333; }
+  #btn-reset:hover { background: #f0f0f0; }
+
+  #mensaje-final {
+    display: none; font-size: 13px; font-weight: 600; text-align: center;
+    padding: 10px; border-radius: 8px; margin: 6px 0;
+    background: #e3f2fd; color: #1565c0; border: 1px solid #64b5f6;
+  }
+  footer { text-align: center; font-size: 11px; color: #aaa; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <h1>El ciclo <code>for</code> con una lista</h1>
+  <p class="subtitulo">La niña recorre la lista <code>frutas</code> — en cada vuelta, <code>fruta</code> toma el valor del siguiente elemento.</p>
+
+  <div id="escena">
+    <div id="sol"></div>
+    <div class="nube" style="top:24px;left:100px;width:80px;height:24px;"></div>
+    <div class="nube" style="top:14px;left:300px;width:65px;height:20px;"></div>
+    <div id="arbol1" style="position:absolute;bottom:65px;left:20px">
+      <div style="position:relative;width:55px;height:100px;"><div class="copa"></div><div class="tronco"></div></div>
+    </div>
+    <div id="arbol2" style="position:absolute;bottom:65px;left:460px">
+      <div style="position:relative;width:55px;height:100px;"><div class="copa" style="background:#2e7d32;width:65px;height:74px;"></div><div class="tronco"></div></div>
+    </div>
+    <div id="camino"></div>
+    <div id="pasto"></div>
+    <div id="burbuja"></div>
+    <div id="ciclista-wrap">
+      <svg width="78" height="78" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="70" r="16" fill="none" stroke="#333" stroke-width="3"/>
+        <circle cx="72" cy="70" r="16" fill="none" stroke="#333" stroke-width="3"/>
+        <line id="rayo1" x1="18" y1="54" x2="18" y2="86" stroke="#555" stroke-width="1.5"/>
+        <line id="rayo3" x1="72" y1="54" x2="72" y2="86" stroke="#555" stroke-width="1.5"/>
+        <polygon points="18,70 45,50 72,70" fill="#7b1fa2" stroke="#4a148c" stroke-width="1"/>
+        <line x1="45" y1="50" x2="55" y2="38" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+        <line x1="55" y1="38" x2="65" y2="44" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+        <circle id="pedal-a" cx="45" cy="50" r="3" fill="#ffd600"/>
+        <circle id="pedal-b" cx="45" cy="50" r="3" fill="#ffd600"/>
+        <circle cx="52" cy="22" r="10" fill="#ffcc80" stroke="#e65100" stroke-width="1.5"/>
+        <rect x="44" y="18" width="16" height="8" rx="4" fill="#26c6da"/>
+        <line x1="52" y1="32" x2="55" y2="38" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="55" y1="38" x2="45" y2="50" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="45" y1="50" x2="38" y2="62" stroke="#1a237e" stroke-width="2.5" stroke-linecap="round"/>
+        <line id="pie-der" x1="45" y1="50" x2="52" y2="62" stroke="#1a237e" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="estado-for" class="estado-corriendo">⏳ Presiona iniciar para recorrer la lista...</div>
+
+  <div id="codigo-box"><pre>
+<span class="co"># La lista: colección de valores en orden</span>
+<span id="l-lista"><span class="hl"><span class="va">frutas</span> = [<span class="st">"manzana"</span>, <span class="st">"pera"</span>, <span class="st">"uva"</span>, <span class="st">"mango"</span>, <span class="st">"fresa"</span>]</span></span>
+
+<span id="l-for"><span class="hl"><span class="kw">for</span> <span class="va">fruta</span> <span class="kw">in</span> <span class="va">frutas</span>:  <span class="co"># fruta toma cada valor</span></span></span>
+<span id="l-recoger"><span class="hl">    <span class="fn">recoger</span>(<span class="va">fruta</span>)      <span class="co"># ← usa el valor actual</span></span></span>
+<span id="l-print"><span class="hl">    <span class="kw">print</span>(<span class="st">"Recogí:"</span>, <span class="va">fruta</span>)</span></span>
+
+<span id="l-fin"><span class="hl"><span class="kw">print</span>(<span class="st">"¡Bolsa llena!"</span>)  <span class="co"># ← fuera del for</span></span></span>
+</pre></div>
+
+  <div id="lista-visual">
+    <span class="lv-label">frutas =&nbsp;</span>
+  </div>
+
+  <div id="var-box">
+    <div class="card">
+      <div class="card-label">Variable <code>fruta</code> ahora vale</div>
+      <div class="card-val" id="disp-fruta">–</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Posición en la lista</div>
+      <div class="card-val" id="disp-pos">– / 5</div>
+    </div>
+  </div>
+
+  <div id="mensaje-final"></div>
+
+  <div id="controles">
+    <button id="btn-start" onclick="startFor()">▶ Iniciar recorrido</button>
+    <button id="btn-reset" onclick="resetFor()">↺ Reiniciar</button>
+  </div>
+
+  <footer>Ejemplo educativo — ciclo <code>for</code> con lista en Python · Nivel cero</footer>
+</div>
+
+<script>
+var FRUTAS = [
+  { nombre: "manzana", color: "#e53935", texto: "manz." },
+  { nombre: "pera",    color: "#7cb342", texto: "pera"  },
+  { nombre: "uva",     color: "#6a1b9a", texto: "uva"   },
+  { nombre: "mango",   color: "#f57c00", texto: "mango" },
+  { nombre: "fresa",   color: "#d81b60", texto: "fresa" }
+];
+
+var idx = 0, corriendo = false;
+var intervalo = null, animFrame = null;
+var lineas = ['l-lista','l-for','l-recoger','l-print'];
+var frutaEls = [];
+
+function initLista() {
+  var cont = document.getElementById('lista-visual');
+  cont.innerHTML = '<span class="lv-label">frutas =&nbsp;</span>';
+  frutaEls = [];
+  FRUTAS.forEach(function(f, i) {
+    var el = document.createElement('div');
+    el.className = 'lv-item pendiente';
+    el.id = 'lv' + i;
+    el.textContent = '"' + f.nombre + '"';
+    cont.appendChild(el);
+    frutaEls.push(el);
+  });
+}
+initLista();
+
+function initFrutasEnCamino() {
+  document.querySelectorAll('.fruta-item').forEach(function(e){ e.remove(); });
+  var escena = document.getElementById('escena');
+  FRUTAS.forEach(function(f, i) {
+    var el = document.createElement('div');
+    el.className = 'fruta-item';
+    el.id = 'fi' + i;
+    el.style.background = f.color;
+    el.style.right = (30 + i * 100) + 'px';
+    el.textContent = f.texto;
+    escena.appendChild(el);
+  });
+}
+initFrutasEnCamino();
+
+function setHL(id) {
+  lineas.forEach(function(l) {
+    var el = document.getElementById(l);
+    if (el) { var h = el.querySelector('.hl'); if (h) h.classList.remove('active'); }
+  });
+  if (id) {
+    var el = document.getElementById(id);
+    if (el) { var h = el.querySelector('.hl'); if (h) h.classList.add('active'); }
+  }
+}
+
+function setLV(i, estado) {
+  if (frutaEls[i]) frutaEls[i].className = 'lv-item ' + estado;
+}
+
+function startFor() {
+  if (corriendo) return;
+  corriendo = true;
+  document.getElementById('btn-start').disabled = true;
+  rodarAnimacion();
+  intervalo = setInterval(tick, 900);
+}
+
+function tick() {
+  if (idx >= FRUTAS.length) {
+    clearInterval(intervalo); corriendo = false; cancelAnimationFrame(animFrame);
+    setHL('l-fin');
+    document.getElementById('estado-for').className = 'estado-fin';
+    document.getElementById('estado-for').textContent = 'Lista agotada → el for termina automáticamente';
+    var mf = document.getElementById('mensaje-final');
+    mf.style.display = 'block';
+    mf.textContent = 'Se recorrieron las 5 frutas de la lista — print("¡Bolsa llena!") se ejecuta';
+    document.getElementById('burbuja').style.display = 'none';
+    return;
+  }
+
+  var f = FRUTAS[idx];
+  if (idx > 0) setLV(idx - 1, 'hecho');
+  setLV(idx, 'actual');
+
+  setHL('l-for');
+  document.getElementById('disp-fruta').textContent = '"' + f.nombre + '"';
+  document.getElementById('disp-pos').textContent = (idx+1) + ' / 5';
+  document.getElementById('estado-for').className = 'estado-corriendo';
+  document.getElementById('estado-for').textContent = 'fruta = "' + f.nombre + '" → entra al bloque indentado';
+
+  var fi = document.getElementById('fi' + idx);
+  if (fi) fi.style.opacity = '1';
+
+  setTimeout(function() {
+    setHL('l-recoger');
+    document.getElementById('estado-for').textContent = '    recoger("' + f.nombre + '")  ← recogiendo del camino';
+    var burbuja = document.getElementById('burbuja');
+    burbuja.style.display = 'block';
+    burbuja.style.background = f.color;
+    burbuja.style.color = '#fff';
+    burbuja.textContent = 'recoger("' + f.nombre + '")';
+    var fi2 = document.getElementById('fi' + idx);
+    if (fi2) fi2.style.opacity = '0';
+  }, 300);
+
+  setTimeout(function() {
+    setHL('l-print');
+    document.getElementById('estado-for').textContent = '    print("Recogí: ' + f.nombre + '")';
+    document.getElementById('burbuja').style.display = 'none';
+    setLV(idx, 'hecho');
+    idx++;
+  }, 620);
+}
+
+function rodarAnimacion() {
+  var wrap = document.getElementById('ciclista-wrap'), ang = 0;
+  function frame() {
+    if (!corriendo) return; ang += 6;
+    var r1x=18+12*Math.sin(ang*Math.PI/180), r1y=70-12*Math.cos(ang*Math.PI/180);
+    var r2x=18-12*Math.sin(ang*Math.PI/180), r2y=70+12*Math.cos(ang*Math.PI/180);
+    document.getElementById('rayo1').setAttribute('x1',r1x); document.getElementById('rayo1').setAttribute('y1',r1y);
+    document.getElementById('rayo1').setAttribute('x2',r2x); document.getElementById('rayo1').setAttribute('y2',r2y);
+    var d1x=72+12*Math.sin((ang+30)*Math.PI/180), d1y=70-12*Math.cos((ang+30)*Math.PI/180);
+    var d2x=72-12*Math.sin((ang+30)*Math.PI/180), d2y=70+12*Math.cos((ang+30)*Math.PI/180);
+    document.getElementById('rayo3').setAttribute('x1',d1x); document.getElementById('rayo3').setAttribute('y1',d1y);
+    document.getElementById('rayo3').setAttribute('x2',d2x); document.getElementById('rayo3').setAttribute('y2',d2y);
+    var pAx=45+8*Math.sin(ang*Math.PI/180), pAy=50+8*Math.cos(ang*Math.PI/180);
+    var pBx=45-8*Math.sin(ang*Math.PI/180), pBy=50-8*Math.cos(ang*Math.PI/180);
+    document.getElementById('pedal-a').setAttribute('cx',pAx); document.getElementById('pedal-a').setAttribute('cy',pAy);
+    document.getElementById('pedal-b').setAttribute('cx',pBx); document.getElementById('pedal-b').setAttribute('cy',pBy);
+    document.getElementById('pie-der').setAttribute('x1',pAx); document.getElementById('pie-der').setAttribute('y1',pAy);
+    document.getElementById('pie-der').setAttribute('x2',pAx+4); document.getElementById('pie-der').setAttribute('y2',pAy+12);
+    wrap.style.transform = 'translateY('+(2*Math.sin(ang*2*Math.PI/180))+'px)';
+    animFrame = requestAnimationFrame(frame);
+  }
+  animFrame = requestAnimationFrame(frame);
+
+  var arbs = [document.getElementById('arbol1'), document.getElementById('arbol2')];
+  var posA = [20, 460], velA = [1.8, 1.4];
+  function moverArboles() {
+    if (!corriendo) return;
+    for (var i=0; i<arbs.length; i++) {
+      posA[i] -= velA[i]; if(posA[i]<-70) posA[i]=680;
+      arbs[i].style.left = posA[i]+'px';
+    }
+    requestAnimationFrame(moverArboles);
+  }
+  requestAnimationFrame(moverArboles);
+}
+
+function resetFor() {
+  clearInterval(intervalo); cancelAnimationFrame(animFrame);
+  corriendo=false; idx=0;
+  document.getElementById('disp-fruta').textContent = '–';
+  document.getElementById('disp-pos').textContent = '– / 5';
+  document.getElementById('estado-for').className = 'estado-corriendo';
+  document.getElementById('estado-for').textContent = '⏳ Presiona iniciar para recorrer la lista...';
+  document.getElementById('mensaje-final').style.display = 'none';
+  document.getElementById('burbuja').style.display = 'none';
+  document.getElementById('btn-start').disabled = false;
+  setHL(null); initLista(); initFrutasEnCamino();
+}
+</script>
+</body>
+</html>
