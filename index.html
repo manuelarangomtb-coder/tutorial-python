@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aprende Python desde Cero · CupiMundial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div id="loader" class="loader">
+  <div class="spinner"></div>
+  <div style="font-weight:700;font-size:18px;">Cargando entorno de Python...</div>
+  <div style="color:var(--text-dim);font-size:13px;margin-top:6px;">Estamos instalando Python directamente en tu navegador (Pyodide).</div>
+</div>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">Py</div>
+      <div>
+        <div class="brand-title">Python desde Cero</div>
+        <div class="brand-sub">Reto: CupiMundial</div>
+      </div>
+    </div>
+
+    <ul id="nav" class="nav-list">
+      <li data-target="lesson-0" class="active"><span class="nav-num">0</span> Bienvenida</li>
+      <li data-target="lesson-1"><span class="nav-num">1</span> Variables y tipos</li>
+      <li data-target="lesson-2"><span class="nav-num">2</span> Operadores</li>
+      <li data-target="lesson-3"><span class="nav-num">3</span> Condicionales</li>
+      <li data-target="lesson-4"><span class="nav-num">4</span> Bucles</li>
+      <li data-target="lesson-5"><span class="nav-num">5</span> Listas</li>
+      <li data-target="lesson-6"><span class="nav-num">6</span> Diccionarios</li>
+      <li data-target="lesson-7"><span class="nav-num">7</span> Strings</li>
+      <li data-target="lesson-8"><span class="nav-num">8</span> Funciones</li>
+      <li data-target="lesson-9"><span class="nav-num">9</span> Archivos CSV</li>
+      <li data-target="lesson-10"><span class="nav-num">10</span> Reto CupiMundial</li>
+      <li data-target="lesson-11"><span class="nav-num">11</span> Quiz Final</li>
+    </ul>
+
+    <div class="progress-wrap">
+      <div class="progress-label">Progreso del tutorial</div>
+      <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- ============ LESSON 0: Welcome ============ -->
+    <section id="lesson-0" class="lesson active">
+      <div class="hero">
+        <span class="lesson-tag">Tutorial interactivo</span>
+        <h1>Aprende Python desde Cero</h1>
+        <p class="lead">Bienvenido(a). En este tutorial vas a aprender Python ejecutando código en tu navegador, completando ejercicios y, al final, resolviendo de forma guiada el proyecto <strong>CupiMundial</strong>.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card info">
+          <div class="card-title">¿Qué vas a aprender?</div>
+          <ul>
+            <li>Variables, tipos, operadores</li>
+            <li>Condicionales (<code>if</code>) y bucles (<code>for</code>, <code>while</code>)</li>
+            <li>Listas, diccionarios y strings</li>
+            <li>Funciones y módulos</li>
+            <li>Lectura de archivos CSV</li>
+            <li>Resolver el reto CupiMundial paso a paso</li>
+          </ul>
+        </div>
+        <div class="card info">
+          <div class="card-title">¿Cómo funciona?</div>
+          <ul>
+            <li>Cada lección tiene <strong>teoría</strong> con ejemplos.</li>
+            <li>Hay editores donde <strong>tú escribes y ejecutas Python</strong>.</li>
+            <li>Los ejercicios se <strong>autoevalúan</strong> y muestran tips.</li>
+            <li>Si te atascas, puedes ver la <strong>respuesta correcta</strong>.</li>
+            <li>Al final hay un quiz de 10 preguntas con su solución.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card tip">
+        <div class="card-title">💡 Tip</div>
+        <p>No tengas miedo de equivocarte. Programar es un ciclo de <em>escribir → ejecutar → leer el error → ajustar</em>. Cada error te enseña algo. ¡Vamos!</p>
+      </div>
+
+      <h2>Tu primer programa</h2>
+      <p>En Python, la instrucción <code>print()</code> muestra texto en pantalla. Presiona <strong>Ejecutar</strong> y mira qué pasa.</p>
+
+      <div class="editor">
+        <div class="editor-head">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <div class="label">primer_programa.py</div>
+        </div>
+        <textarea data-editor="ed-hello">print("¡Hola, Python!")
+print("Estoy aprendiendo a programar.")</textarea>
+        <div class="editor-actions">
+          <button class="btn primary" data-run="ed-hello">▶ Ejecutar</button>
+          <button class="btn ghost" data-clear="ed-hello">Limpiar salida</button>
+        </div>
+        <div class="output" data-output="ed-hello">— Aún no has ejecutado el código —</div>
+      </div>
+
+      <div class="card tip">
+        <div class="card-title">⚠️ Errores comunes con <code>print</code></div>
+        <ul>
+          <li>Olvidar las comillas: <code>print(Hola)</code> ❌ → <code>print("Hola")</code> ✅</li>
+          <li>Olvidar el paréntesis de cierre: <code>print("Hola"</code> ❌</li>
+          <li>Mayúsculas: <code>Print("hola")</code> ❌ → <code>print("hola")</code> ✅ (Python distingue mayúsculas)</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <span></span>
+        <button class="btn primary" data-go="lesson-1">Comenzar lección 1 →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 1: Variables ============ -->
+    <section id="lesson-1" class="lesson">
+      <span class="lesson-tag">Lección 1</span>
+      <h1>Variables y tipos de datos</h1>
+      <p>Una <strong>variable</strong> es una caja con nombre donde guardas un valor para usarlo después.</p>
+
+      <pre class="codeblock"><span class="com"># Sintaxis: nombre = valor</span>
+<span class="kw">edad</span> = <span class="num">21</span>
+<span class="kw">nombre</span> = <span class="str">"Lionel Messi"</span>
+<span class="kw">altura</span> = <span class="num">1.70</span>
+<span class="kw">es_capitan</span> = <span class="kw">True</span>
+<span class="fn">print</span>(nombre, edad, altura, es_capitan)</pre>
+
+      <h2>Tipos básicos</h2>
+      <ul>
+        <li><code>int</code> — números enteros: <code>21</code>, <code>-3</code></li>
+        <li><code>float</code> — números decimales: <code>1.70</code>, <code>3.14</code></li>
+        <li><code>str</code> — texto entre comillas: <code>"Argentina"</code></li>
+        <li><code>bool</code> — verdadero o falso: <code>True</code> / <code>False</code></li>
+      </ul>
+
+      <p>Puedes preguntar el tipo con <code>type()</code>:</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">tipos.py</div></div>
+        <textarea data-editor="ed-types">jugador = "Messi"
+edad = 36
+salario = 320000.50
+es_capitan = True
+
+print(type(jugador))
+print(type(edad))
+print(type(salario))
+print(type(es_capitan))</textarea>
+        <div class="editor-actions">
+          <button class="btn primary" data-run="ed-types">▶ Ejecutar</button>
+        </div>
+        <div class="output" data-output="ed-types">—</div>
+      </div>
+
+      <div class="card tip">
+        <div class="card-title">💡 Reglas para nombres de variables</div>
+        <ul>
+          <li>Solo letras, dígitos y <code>_</code>. No puede empezar con número.</li>
+          <li>Distinguen mayúsculas: <code>edad</code> y <code>Edad</code> son diferentes.</li>
+          <li>Convención: <code>snake_case</code> → <code>salario_total</code>, <code>nombre_jugador</code>.</li>
+        </ul>
+      </div>
+
+      <h2>🧪 Ejercicio 1.1 · Crea tus variables</h2>
+      <p>Completa el código para que las variables tengan los valores indicados:</p>
+      <ul>
+        <li><code>nombre</code> debe valer <code>"Colombia"</code></li>
+        <li><code>jugadores</code> debe valer <code>23</code></li>
+        <li><code>clasificada</code> debe valer <code>True</code></li>
+      </ul>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_1_1.py</div></div>
+        <textarea data-editor="ex-1-1">nombre = ___
+jugadores = ___
+clasificada = ___
+
+print(nombre, jugadores, clasificada)</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-1-1">✓ Validar</button>
+          <button class="btn primary" data-run="ex-1-1">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-1-1">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-1-1">—</div>
+        <div class="feedback" data-feedback="ex-1-1"></div>
+      </div>
+
+      <h2>🧪 Ejercicio 1.2 · Conversión de tipos</h2>
+      <p>El usuario te entregó un texto que parece un número. Conviértelo a entero usando <code>int()</code> y multiplícalo por 2.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_1_2.py</div></div>
+        <textarea data-editor="ex-1-2">edad_texto = "30"
+# Convierte edad_texto a int y guárdalo en edad_numero
+edad_numero = ___
+
+doble = edad_numero * 2
+print(doble)</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-1-2">✓ Validar</button>
+          <button class="btn primary" data-run="ex-1-2">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-1-2">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-1-2">—</div>
+        <div class="feedback" data-feedback="ex-1-2"></div>
+      </div>
+
+      <div class="card danger">
+        <div class="card-title">⚠️ Errores frecuentes</div>
+        <ul>
+          <li><code>"5" + 3</code> da error: no puedes sumar texto y número. Convierte: <code>int("5") + 3</code>.</li>
+          <li>No olvides comillas en strings: <code>nombre = Messi</code> ❌</li>
+          <li>Los booleanos llevan mayúscula inicial: <code>True</code>, <code>False</code> (no <code>true</code>).</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-0">← Anterior</button>
+        <button class="btn primary" data-go="lesson-2">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 2: Operadores ============ -->
+    <section id="lesson-2" class="lesson">
+      <span class="lesson-tag">Lección 2</span>
+      <h1>Operadores</h1>
+
+      <h2>Aritméticos</h2>
+      <ul>
+        <li><code>+</code> suma · <code>-</code> resta · <code>*</code> multiplicación · <code>/</code> división</li>
+        <li><code>//</code> división entera (sin decimales) · <code>%</code> módulo (residuo) · <code>**</code> potencia</li>
+      </ul>
+
+      <pre class="codeblock"><span class="fn">print</span>(<span class="num">10</span> / <span class="num">3</span>)   <span class="com"># 3.333...</span>
+<span class="fn">print</span>(<span class="num">10</span> // <span class="num">3</span>)  <span class="com"># 3 (división entera)</span>
+<span class="fn">print</span>(<span class="num">10</span> % <span class="num">3</span>)   <span class="com"># 1 (residuo)</span>
+<span class="fn">print</span>(<span class="num">2</span> ** <span class="num">8</span>)   <span class="com"># 256 (potencia)</span></pre>
+
+      <h2>Comparación (devuelven <code>True</code>/<code>False</code>)</h2>
+      <ul>
+        <li><code>==</code> igual · <code>!=</code> distinto</li>
+        <li><code>&lt;</code> menor · <code>&gt;</code> mayor · <code>&lt;=</code>, <code>&gt;=</code></li>
+      </ul>
+
+      <h2>Lógicos</h2>
+      <ul>
+        <li><code>and</code> · ambas verdaderas</li>
+        <li><code>or</code> · al menos una verdadera</li>
+        <li><code>not</code> · niega</li>
+      </ul>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">operadores.py</div></div>
+        <textarea data-editor="ed-ops">edad = 25
+salario = 90000
+
+mayor_de_edad = edad >= 18
+salario_alto = salario > 100000
+
+print(mayor_de_edad)
+print(salario_alto)
+print(mayor_de_edad and salario_alto)
+print(mayor_de_edad or salario_alto)</textarea>
+        <div class="editor-actions">
+          <button class="btn primary" data-run="ed-ops">▶ Ejecutar</button>
+        </div>
+        <div class="output" data-output="ed-ops">—</div>
+      </div>
+
+      <div class="card danger">
+        <div class="card-title">⚠️ Confusión clásica: <code>=</code> vs <code>==</code></div>
+        <ul>
+          <li><code>=</code> <strong>asigna</strong>: <code>edad = 18</code> guarda 18 en <code>edad</code>.</li>
+          <li><code>==</code> <strong>compara</strong>: <code>edad == 18</code> devuelve <code>True</code> o <code>False</code>.</li>
+        </ul>
+      </div>
+
+      <h2>🧪 Ejercicio 2.1 · ¿Es par?</h2>
+      <p>Un número es par si su residuo al dividir entre 2 es 0. Completa el código:</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_2_1.py</div></div>
+        <textarea data-editor="ex-2-1">numero = 14
+# Usa el operador % para saber si es par. Guarda True o False en es_par
+es_par = ___
+
+print(es_par)</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-2-1">✓ Validar</button>
+          <button class="btn primary" data-run="ex-2-1">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-2-1">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-2-1">—</div>
+        <div class="feedback" data-feedback="ex-2-1"></div>
+      </div>
+
+      <h2>🧪 Ejercicio 2.2 · Jugador titular</h2>
+      <p>Un jugador es titular si <strong>tiene 18 o más años</strong> <em>y</em> <strong>su reputación es mayor a 3</strong>. Completa la expresión.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_2_2.py</div></div>
+        <textarea data-editor="ex-2-2">edad = 22
+reputacion = 4
+
+es_titular = ___
+
+print(es_titular)</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-2-2">✓ Validar</button>
+          <button class="btn primary" data-run="ex-2-2">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-2-2">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-2-2">—</div>
+        <div class="feedback" data-feedback="ex-2-2"></div>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-1">← Anterior</button>
+        <button class="btn primary" data-go="lesson-3">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 3: Condicionales ============ -->
+    <section id="lesson-3" class="lesson">
+      <span class="lesson-tag">Lección 3</span>
+      <h1>Condicionales: <code>if</code> / <code>elif</code> / <code>else</code></h1>
+      <p>Permiten que el programa <strong>tome decisiones</strong>.</p>
+
+      <pre class="codeblock"><span class="kw">if</span> edad &gt;= <span class="num">18</span>:
+    <span class="fn">print</span>(<span class="str">"Mayor de edad"</span>)
+<span class="kw">elif</span> edad &gt;= <span class="num">13</span>:
+    <span class="fn">print</span>(<span class="str">"Adolescente"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Niño"</span>)</pre>
+
+      <div class="card tip">
+        <div class="card-title">💡 La indentación es OBLIGATORIA</div>
+        <p>En Python no hay llaves <code>{}</code>. Los bloques se definen con <strong>4 espacios</strong> al principio de la línea. Si te equivocas con la indentación, Python lanza error.</p>
+      </div>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">condicionales.py</div></div>
+        <textarea data-editor="ed-if">salario = 250000
+
+if salario >= 300000:
+    categoria = "Élite"
+elif salario >= 200000:
+    categoria = "Alto"
+elif salario >= 100000:
+    categoria = "Medio"
+else:
+    categoria = "Bajo"
+
+print("Categoría:", categoria)</textarea>
+        <div class="editor-actions">
+          <button class="btn primary" data-run="ed-if">▶ Ejecutar</button>
+        </div>
+        <div class="output" data-output="ed-if">—</div>
+      </div>
+
+      <h2>🧪 Ejercicio 3.1 · Clasificar edad</h2>
+      <p>Completa el código para clasificar al jugador:</p>
+      <ul>
+        <li>Si <code>edad &lt; 21</code> → <code>"Joven"</code></li>
+        <li>Si <code>edad &lt;= 30</code> → <code>"En su mejor momento"</code></li>
+        <li>En cualquier otro caso → <code>"Veterano"</code></li>
+      </ul>
+      <p>Guarda el resultado en la variable <code>categoria</code>.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_3_1.py</div></div>
+        <textarea data-editor="ex-3-1">edad = 28
+categoria = ""
+
+if ___:
+    categoria = "Joven"
+elif ___:
+    categoria = "En su mejor momento"
+else:
+    categoria = ___
+
+print(categoria)</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-3-1">✓ Validar</button>
+          <button class="btn primary" data-run="ex-3-1">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-3-1">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-3-1">—</div>
+        <div class="feedback" data-feedback="ex-3-1"></div>
+      </div>
+
+      <div class="card danger">
+        <div class="card-title">⚠️ Errores comunes</div>
+        <ul>
+          <li>Olvidar los <strong>dos puntos</strong> al final de <code>if</code>, <code>elif</code>, <code>else</code>.</li>
+          <li>Confundir <code>elif</code> con <code>else if</code> (en Python siempre es <code>elif</code>).</li>
+          <li>Mezclar tabs y espacios → <code>IndentationError</code>.</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-2">← Anterior</button>
+        <button class="btn primary" data-go="lesson-4">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 4: Bucles ============ -->
+    <section id="lesson-4" class="lesson">
+      <span class="lesson-tag">Lección 4</span>
+      <h1>Bucles: <code>for</code> y <code>while</code></h1>
+      <p>Sirven para <strong>repetir</strong> instrucciones varias veces.</p>
+
+      <h2><code>for</code> con <code>range()</code></h2>
+      <pre class="codeblock"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(<span class="str">"Iteración"</span>, i)
+<span class="com"># range(5) genera 0, 1, 2, 3, 4 (sin incluir el 5)</span></pre>
+
+      <h2><code>for</code> sobre una lista</h2>
+      <pre class="codeblock">jugadores = [<span class="str">"Messi"</span>, <span class="str">"James"</span>, <span class="str">"Cristiano"</span>]
+<span class="kw">for</span> jugador <span class="kw">in</span> jugadores:
+    <span class="fn">print</span>(<span class="str">"Hola"</span>, jugador)</pre>
+
+      <h2><code>while</code></h2>
+      <p>Repite mientras la condición sea verdadera.</p>
+      <pre class="codeblock">contador = <span class="num">0</span>
+<span class="kw">while</span> contador &lt; <span class="num">3</span>:
+    <span class="fn">print</span>(contador)
+    contador = contador + <span class="num">1</span></pre>
+
+      <div class="card danger">
+        <div class="card-title">⚠️ Cuidado con los bucles infinitos</div>
+        <p>Si olvidas actualizar la variable de un <code>while</code>, el programa nunca termina. Asegúrate de cambiar la condición en cada iteración.</p>
+      </div>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">bucles.py</div></div>
+        <textarea data-editor="ed-for">for i in range(1, 6):
+    print("Día", i)</textarea>
+        <div class="editor-actions">
+          <button class="btn primary" data-run="ed-for">▶ Ejecutar</button>
+        </div>
+        <div class="output" data-output="ed-for">—</div>
+      </div>
+
+      <h2>🧪 Ejercicio 4.1 · Suma de 1 a 10</h2>
+      <p>Suma todos los números del 1 al 10 (inclusive) usando un bucle. Guarda el resultado en <code>total</code>.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_4_1.py</div></div>
+        <textarea data-editor="ex-4-1">total = 0
+for i in range(___, ___):
+    total = ___
+
+print(total)  # debe imprimir 55</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-4-1">✓ Validar</button>
+          <button class="btn primary" data-run="ex-4-1">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-4-1">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-4-1">—</div>
+        <div class="feedback" data-feedback="ex-4-1"></div>
+      </div>
+
+      <h2>🧪 Ejercicio 4.2 · Contar veteranos</h2>
+      <p>Recorre la lista <code>edades</code> y cuenta cuántos jugadores tienen <strong>30 o más años</strong>.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_4_2.py</div></div>
+        <textarea data-editor="ex-4-2">edades = [25, 31, 28, 34, 22, 36, 19, 30]
+veteranos = 0
+
+for edad in edades:
+    if ___:
+        veteranos = ___
+
+print(veteranos)  # debe imprimir 4</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-4-2">✓ Validar</button>
+          <button class="btn primary" data-run="ex-4-2">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-4-2">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-4-2">—</div>
+        <div class="feedback" data-feedback="ex-4-2"></div>
+      </div>
+
+      <div class="card tip">
+        <div class="card-title">💡 Patrón clave: contador y acumulador</div>
+        <p>Antes del <code>for</code> declaras un <code>contador = 0</code> o <code>total = 0</code>. Dentro del <code>for</code> lo actualizas (<code>+= 1</code> o <code>+= valor</code>). Después del <code>for</code> ya tiene el resultado final. ¡Lo usarás MUCHO en CupiMundial!</p>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-3">← Anterior</button>
+        <button class="btn primary" data-go="lesson-5">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 5: Listas ============ -->
+    <section id="lesson-5" class="lesson">
+      <span class="lesson-tag">Lección 5</span>
+      <h1>Listas</h1>
+      <p>Una <strong>lista</strong> guarda varios valores en orden, dentro de corchetes <code>[]</code>.</p>
+
+      <pre class="codeblock">jugadores = [<span class="str">"Messi"</span>, <span class="str">"James"</span>, <span class="str">"Mbappé"</span>]
+<span class="fn">print</span>(jugadores[<span class="num">0</span>])     <span class="com"># "Messi" (primer elemento, índice 0)</span>
+<span class="fn">print</span>(jugadores[-<span class="num">1</span>])    <span class="com"># "Mbappé" (último elemento)</span>
+<span class="fn">print</span>(<span class="fn">len</span>(jugadores))  <span class="com"># 3 (cantidad de elementos)</span>
+
+jugadores.<span class="fn">append</span>(<span class="str">"Vinicius"</span>)  <span class="com"># añade al final</span>
+<span class="fn">print</span>(jugadores)</pre>
+
+      <div class="card tip">
+        <div class="card-title">💡 Recuerda: índice empieza en 0</div>
+        <p>Si la lista tiene 5 elementos, los índices válidos son 0, 1, 2, 3 y 4. <code>lista[5]</code> da error.</p>
+      </div>
+
+      <h2>Recorriendo una lista</h2>
+      <pre class="codeblock"><span class="com"># Recorrido total (visita todos)</span>
+<span class="kw">for</span> jugador <span class="kw">in</span> jugadores:
+    <span class="fn">print</span>(jugador)
+
+<span class="com"># Acceder por índice también es válido</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(jugadores)):
+    <span class="fn">print</span>(i, jugadores[i])</pre>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">listas.py</div></div>
+        <textarea data-editor="ed-list">salarios = [120000, 250000, 90000, 320000, 180000]
+
+mayor = salarios[0]
+for s in salarios:
+    if s > mayor:
+        mayor = s
+
+print("Salario más alto:", mayor)</textarea>
+        <div class="editor-actions">
+          <button class="btn primary" data-run="ed-list">▶ Ejecutar</button>
+        </div>
+        <div class="output" data-output="ed-list">—</div>
+      </div>
+
+      <h2>🧪 Ejercicio 5.1 · Filtrar mayores</h2>
+      <p>Crea una nueva lista <code>caros</code> con todos los salarios mayores a 150000.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_5_1.py</div></div>
+        <textarea data-editor="ex-5-1">salarios = [120000, 250000, 90000, 320000, 180000]
+caros = []
+
+for s in salarios:
+    if ___:
+        caros.___(s)
+
+print(caros)  # [250000, 320000, 180000]</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-5-1">✓ Validar</button>
+          <button class="btn primary" data-run="ex-5-1">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-5-1">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-5-1">—</div>
+        <div class="feedback" data-feedback="ex-5-1"></div>
+      </div>
+
+      <div class="card danger">
+        <div class="card-title">⚠️ Error frecuente: <code>IndexError: list index out of range</code></div>
+        <p>Significa que estás accediendo a una posición que no existe. Verifica que el índice esté entre 0 y <code>len(lista)-1</code>.</p>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-4">← Anterior</button>
+        <button class="btn primary" data-go="lesson-6">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 6: Diccionarios ============ -->
+    <section id="lesson-6" class="lesson">
+      <span class="lesson-tag">Lección 6</span>
+      <h1>Diccionarios</h1>
+      <p>Un <strong>diccionario</strong> guarda pares <em>llave → valor</em>. Es la estructura central de CupiMundial.</p>
+
+      <pre class="codeblock">jugador = {
+    <span class="str">"name"</span>: <span class="str">"Lionel Messi"</span>,
+    <span class="str">"age"</span>: <span class="num">36</span>,
+    <span class="str">"team"</span>: <span class="str">"Argentina"</span>,
+    <span class="str">"wage"</span>: <span class="num">320000</span>
+}
+
+<span class="fn">print</span>(jugador[<span class="str">"name"</span>])   <span class="com"># "Lionel Messi"</span>
+jugador[<span class="str">"age"</span>] = <span class="num">37</span>     <span class="com"># actualiza valor</span>
+jugador[<span class="str">"goles"</span>] = <span class="num">800</span>   <span class="com"># añade nueva llave</span></pre>
+
+      <h2>Recorrer un diccionario</h2>
+      <pre class="codeblock"><span class="kw">for</span> llave <span class="kw">in</span> jugador:
+    <span class="fn">print</span>(llave, <span class="str">"→"</span>, jugador[llave])
+
+<span class="com"># O también, llave y valor a la vez:</span>
+<span class="kw">for</span> llave, valor <span class="kw">in</span> jugador.<span class="fn">items</span>():
+    <span class="fn">print</span>(llave, valor)</pre>
+
+      <div class="card tip">
+        <div class="card-title">💡 Verificar si una llave existe</div>
+        <p>Usa <code>"name" in jugador</code> que devuelve <code>True</code> o <code>False</code>. Es esencial antes de acceder a una llave que podría no existir.</p>
+      </div>
+
+      <h2>Diccionarios anidados (CupiMundial)</h2>
+      <p>El proyecto usa esta estructura: <strong>diccionario de selecciones</strong>, donde cada llave es un país, y el valor es una <strong>lista de diccionarios de jugadores</strong>.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">cupimundial_estructura.py</div></div>
+        <textarea data-editor="ed-dict">cupimundial = {
+    "Argentina": [
+        {"name": "Messi", "age": 36, "wage": 320000},
+        {"name": "Di María", "age": 35, "wage": 180000}
+    ],
+    "Colombia": [
+        {"name": "James", "age": 32, "wage": 150000}
+    ]
+}
+
+print(cupimundial["Argentina"][0]["name"])  # Messi
+
+# Recorrer todos los jugadores de todas las selecciones:
+for seleccion in cupimundial:
+    for jugador in cupimundial[seleccion]:
+        print(seleccion, "-", jugador["name"])</textarea>
+        <div class="editor-actions">
+          <button class="btn primary" data-run="ed-dict">▶ Ejecutar</button>
+        </div>
+        <div class="output" data-output="ed-dict">—</div>
+      </div>
+
+      <h2>🧪 Ejercicio 6.1 · Suma de salarios de Argentina</h2>
+      <p>Calcula el <strong>salario total</strong> de todos los jugadores de la selección "Argentina".</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_6_1.py</div></div>
+        <textarea data-editor="ex-6-1">cupimundial = {
+    "Argentina": [
+        {"name": "Messi", "wage": 320000},
+        {"name": "Di María", "wage": 180000},
+        {"name": "Otamendi", "wage": 90000}
+    ]
+}
+
+total = 0
+for jugador in cupimundial[___]:
+    total = ___
+
+print(total)  # 590000</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-6-1">✓ Validar</button>
+          <button class="btn primary" data-run="ex-6-1">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-6-1">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-6-1">—</div>
+        <div class="feedback" data-feedback="ex-6-1"></div>
+      </div>
+
+      <div class="card danger">
+        <div class="card-title">⚠️ Errores típicos con diccionarios</div>
+        <ul>
+          <li><code>KeyError</code>: la llave no existe. Verifica con <code>in</code> antes.</li>
+          <li>Confundir <code>jugador.name</code> con <code>jugador["name"]</code>: en diccionarios se usa <strong>corchetes</strong>.</li>
+          <li>Olvidar que las llaves son <strong>strings</strong> (con comillas).</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-5">← Anterior</button>
+        <button class="btn primary" data-go="lesson-7">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 7: Strings ============ -->
+    <section id="lesson-7" class="lesson">
+      <span class="lesson-tag">Lección 7</span>
+      <h1>Strings (texto)</h1>
+      <p>Un <strong>string</strong> es una secuencia de caracteres. Puedes manipularlo con muchos métodos.</p>
+
+      <pre class="codeblock">nombre = <span class="str">"  Lionel Messi  "</span>
+
+<span class="fn">print</span>(nombre.<span class="fn">strip</span>())     <span class="com"># "Lionel Messi" (quita espacios)</span>
+<span class="fn">print</span>(nombre.<span class="fn">lower</span>())     <span class="com"># "  lionel messi  "</span>
+<span class="fn">print</span>(nombre.<span class="fn">upper</span>())     <span class="com"># "  LIONEL MESSI  "</span>
+<span class="fn">print</span>(<span class="fn">len</span>(nombre))         <span class="com"># 16</span>
+
+partes = <span class="str">"Lionel Messi"</span>.<span class="fn">split</span>(<span class="str">" "</span>)
+<span class="fn">print</span>(partes)              <span class="com"># ["Lionel", "Messi"]</span>
+<span class="fn">print</span>(partes[<span class="num">0</span>])           <span class="com"># "Lionel"</span></pre>
+
+      <h2>Concatenación y formato</h2>
+      <pre class="codeblock">nombre = <span class="str">"James"</span>
+edad = <span class="num">32</span>
+
+<span class="com"># Opción 1: usando + (solo strings)</span>
+mensaje = <span class="str">"Hola "</span> + nombre + <span class="str">", tienes "</span> + <span class="fn">str</span>(edad) + <span class="str">" años"</span>
+
+<span class="com"># Opción 2: f-strings (recomendado)</span>
+mensaje2 = <span class="str">f"Hola {nombre}, tienes {edad} años"</span>
+
+<span class="fn">print</span>(mensaje)
+<span class="fn">print</span>(mensaje2)</pre>
+
+      <h2>🧪 Ejercicio 7.1 · Crear un hashtag</h2>
+      <p>Construye un hashtag con el formato: <code>#Vamos_lionel_argentina</code>. Debes pasar <code>nombre</code> y <code>seleccion</code> a minúsculas.</p>
+      <p><strong>Tip:</strong> usa <code>.lower()</code> y la concatenación con <code>+</code> o un f-string.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_7_1.py</div></div>
+        <textarea data-editor="ex-7-1">nombre = "Lionel"
+seleccion = "Argentina"
+
+hashtag = ___
+
+print(hashtag)  # #Vamos_lionel_argentina</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-7-1">✓ Validar</button>
+          <button class="btn primary" data-run="ex-7-1">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-7-1">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-7-1">—</div>
+        <div class="feedback" data-feedback="ex-7-1"></div>
+      </div>
+
+      <h2>🧪 Ejercicio 7.2 · Extraer el primer nombre</h2>
+      <p>Si el nombre completo es <code>"Lionel Andrés Messi Cuccittini"</code>, extrae solo <code>"Lionel"</code> usando <code>.split()</code>.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_7_2.py</div></div>
+        <textarea data-editor="ex-7-2">nombre_completo = "Lionel Andrés Messi Cuccittini"
+
+primer_nombre = ___
+
+print(primer_nombre)  # Lionel</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-7-2">✓ Validar</button>
+          <button class="btn primary" data-run="ex-7-2">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-7-2">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-7-2">—</div>
+        <div class="feedback" data-feedback="ex-7-2"></div>
+      </div>
+
+      <div class="card tip">
+        <div class="card-title">💡 Para extraer el AÑO de una fecha "YYYY-MM-DD"</div>
+        <p>Usa <code>fecha.split("-")[0]</code> → te da el primer pedazo (el año). ¡Esto se usa en CupiMundial!</p>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-6">← Anterior</button>
+        <button class="btn primary" data-go="lesson-8">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 8: Funciones ============ -->
+    <section id="lesson-8" class="lesson">
+      <span class="lesson-tag">Lección 8</span>
+      <h1>Funciones</h1>
+      <p>Una <strong>función</strong> es un bloque de código reutilizable, con un nombre, que puede recibir <em>parámetros</em> y devolver un <em>resultado</em>.</p>
+
+      <pre class="codeblock"><span class="kw">def</span> <span class="fn">saludar</span>(nombre):
+    <span class="kw">return</span> <span class="str">"Hola "</span> + nombre
+
+mensaje = <span class="fn">saludar</span>(<span class="str">"Messi"</span>)
+<span class="fn">print</span>(mensaje)</pre>
+
+      <h2>Tipado (anotaciones)</h2>
+      <pre class="codeblock"><span class="kw">def</span> <span class="fn">salario_anual</span>(salario_mensual: <span class="kw">int</span>) -&gt; <span class="kw">int</span>:
+    <span class="kw">return</span> salario_mensual * <span class="num">12</span></pre>
+      <p>Las anotaciones (<code>: int</code>, <code>-&gt; int</code>) <strong>no</strong> obligan tipos en Python, pero documentan qué espera y qué devuelve la función. <strong>En CupiMundial las verás en todos los TODO</strong>.</p>
+
+      <h2>Funciones que reciben diccionarios</h2>
+      <pre class="codeblock"><span class="kw">def</span> <span class="fn">salario_total_seleccion</span>(jugadores: <span class="kw">list</span>) -&gt; <span class="kw">int</span>:
+    total = <span class="num">0</span>
+    <span class="kw">for</span> jugador <span class="kw">in</span> jugadores:
+        total = total + jugador[<span class="str">"wage"</span>]
+    <span class="kw">return</span> total</pre>
+
+      <h2>🧪 Ejercicio 8.1 · Función <code>es_mayor_de_edad</code></h2>
+      <p>Crea una función que reciba <code>edad</code> y devuelva <code>True</code> si es mayor o igual a 18.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_8_1.py</div></div>
+        <textarea data-editor="ex-8-1">def es_mayor_de_edad(edad: int) -> bool:
+    return ___
+
+print(es_mayor_de_edad(15))   # False
+print(es_mayor_de_edad(18))   # True
+print(es_mayor_de_edad(40))   # True</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-8-1">✓ Validar</button>
+          <button class="btn primary" data-run="ex-8-1">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-8-1">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-8-1">—</div>
+        <div class="feedback" data-feedback="ex-8-1"></div>
+      </div>
+
+      <h2>🧪 Ejercicio 8.2 · Función <code>contar_pares</code></h2>
+      <p>Crea una función que reciba una lista de enteros y retorne cuántos son pares.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">ejercicio_8_2.py</div></div>
+        <textarea data-editor="ex-8-2">def contar_pares(numeros: list) -> int:
+    contador = 0
+    for ___:
+        if ___:
+            contador = contador + 1
+    return ___
+
+print(contar_pares([1, 2, 3, 4, 5, 6]))   # 3
+print(contar_pares([7, 7, 7]))            # 0</textarea>
+        <div class="editor-actions">
+          <button class="btn success" data-validate="ex-8-2">✓ Validar</button>
+          <button class="btn primary" data-run="ex-8-2">▶ Ejecutar</button>
+          <button class="btn warn" data-solution="ex-8-2">Ver solución</button>
+        </div>
+        <div class="output" data-output="ex-8-2">—</div>
+        <div class="feedback" data-feedback="ex-8-2"></div>
+      </div>
+
+      <div class="card danger">
+        <div class="card-title">⚠️ Errores comunes con funciones</div>
+        <ul>
+          <li>Olvidar <code>return</code>: la función devuelve <code>None</code>.</li>
+          <li>Definir la función pero <strong>no llamarla</strong>: <code>saludar("Messi")</code>.</li>
+          <li>Confundir <strong>parámetros</strong> (en la definición) con <strong>argumentos</strong> (al llamar).</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-7">← Anterior</button>
+        <button class="btn primary" data-go="lesson-9">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 9: Archivos CSV ============ -->
+    <section id="lesson-9" class="lesson">
+      <span class="lesson-tag">Lección 9</span>
+      <h1>Archivos CSV</h1>
+      <p>Un archivo <strong>CSV</strong> (Comma Separated Values) guarda datos en filas, separados por comas. Por ejemplo:</p>
+
+      <pre class="codeblock">name,age,team,wage
+Lionel Messi,36,Argentina,320000
+James Rodríguez,32,Colombia,150000</pre>
+
+      <h2>Abrir un archivo en Python</h2>
+      <pre class="codeblock">archivo = <span class="fn">open</span>(<span class="str">"cupimundial.csv"</span>, <span class="str">"r"</span>, encoding=<span class="str">"utf-8"</span>)
+encabezado = archivo.<span class="fn">readline</span>().<span class="fn">strip</span>()  <span class="com"># lee la primera línea</span>
+linea = archivo.<span class="fn">readline</span>().<span class="fn">strip</span>()
+<span class="kw">while</span> linea != <span class="str">""</span>:
+    columnas = linea.<span class="fn">split</span>(<span class="str">","</span>)
+    <span class="fn">print</span>(columnas)
+    linea = archivo.<span class="fn">readline</span>().<span class="fn">strip</span>()
+archivo.<span class="fn">close</span>()</pre>
+
+      <div class="card tip">
+        <div class="card-title">💡 Pasos clave</div>
+        <ol>
+          <li>Abrir el archivo con <code>open(ruta, "r", encoding="utf-8")</code>.</li>
+          <li>Leer y <strong>descartar</strong> el encabezado (primera línea con nombres de columnas).</li>
+          <li>Leer línea por línea con <code>readline().strip()</code>.</li>
+          <li>Detenerte cuando la línea sea vacía (<code>""</code>).</li>
+          <li>Para cada línea, separar por <code>,</code> con <code>split(",")</code>.</li>
+          <li>Cerrar con <code>close()</code>.</li>
+        </ol>
+      </div>
+
+      <h2>Probemos con un mini-CSV</h2>
+      <p>Vamos a leer un CSV pequeño que ya está preparado en el navegador.</p>
+
+      <div class="editor">
+        <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">leer_csv.py</div></div>
+        <textarea data-editor="ed-csv">archivo = open("mini.csv", "r", encoding="utf-8")
+encabezado = archivo.readline().strip()
+print("Encabezado:", encabezado)
+
+linea = archivo.readline().strip()
+while linea != "":
+    columnas = linea.split(",")
+    print("Jugador:", columnas[0], "| Edad:", columnas[1], "| Salario:", columnas[3])
+    linea = archivo.readline().strip()
+
+archivo.close()</textarea>
+        <div class="editor-actions">
+          <button class="btn primary" data-run="ed-csv">▶ Ejecutar</button>
+        </div>
+        <div class="output" data-output="ed-csv">—</div>
+      </div>
+
+      <div class="card danger">
+        <div class="card-title">⚠️ Errores comunes leyendo CSV</div>
+        <ul>
+          <li>Olvidar <code>encoding="utf-8"</code> → caracteres raros (ñ, tildes).</li>
+          <li>Olvidar <code>.strip()</code> → te queda <code>"Messi\n"</code> en lugar de <code>"Messi"</code>.</li>
+          <li>Olvidar leer el encabezado <strong>antes</strong> del bucle: lo procesarías como un jugador.</li>
+          <li>Olvidar convertir a <code>int</code> los campos numéricos (edad, salario, etc.).</li>
+        </ul>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-8">← Anterior</button>
+        <button class="btn primary" data-go="lesson-10">Reto CupiMundial →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 10: Reto CupiMundial Guiado ============ -->
+    <section id="lesson-10" class="lesson">
+      <span class="lesson-tag">Reto guiado</span>
+      <h1>🏆 CupiMundial · Resolución guiada</h1>
+      <p>Vamos a resolver paso a paso las 9 funciones del proyecto. <strong>No te daremos la solución completa de entrada</strong>: te guiaremos con preguntas, pistas y errores frecuentes. Cuando estés seguro(a), valida tu código.</p>
+
+      <div class="card info">
+        <div class="card-title">📦 Estructura de datos</div>
+        <p>El diccionario principal se ve así:</p>
+        <pre class="codeblock">{
+  <span class="str">"Argentina"</span>: [ {jugador1}, {jugador2}, ... ],
+  <span class="str">"Colombia"</span>:  [ {jugador1}, ... ],
+  ...
+}</pre>
+        <p>Y cada jugador es un diccionario con: <code>name</code>, <code>age</code>, <code>pace</code>, <code>shooting</code>, <code>passing</code>, <code>dribbling</code>, <code>position</code>, <code>direction</code>, <code>joined</code>, <code>contract</code>, <code>preferred_foot</code>, <code>international_rep</code>, <code>wage</code>.</p>
+      </div>
+
+      <!-- Reto 1 -->
+      <div class="card">
+        <div class="step-badge">Paso 1 / 9</div>
+        <h2><code>cargar_cupimundial(ruta_archivo)</code></h2>
+        <p><strong>Objetivo:</strong> leer el archivo CSV y construir el diccionario principal.</p>
+
+        <details>
+          <summary>🧠 Pensemos juntos: ¿qué pasos necesitas?</summary>
+          <ol>
+            <li>Abrir el archivo con <code>open(..., "r", encoding="utf-8")</code>.</li>
+            <li><strong>Saltar el encabezado</strong> (primera línea con nombres de columnas).</li>
+            <li>Crear un diccionario vacío: <code>cupimundial = {}</code>.</li>
+            <li>Por cada línea: separar por <code>,</code>, crear el diccionario del jugador (¡con tipos correctos!).</li>
+            <li>Tomar el <code>team</code> y agregar al diccionario principal:
+              <ul>
+                <li>Si la selección NO está → crear lista vacía y agregar el jugador.</li>
+                <li>Si SÍ está → solo agregar el jugador a la lista existente.</li>
+              </ul>
+            </li>
+            <li>Cerrar archivo y devolver el diccionario.</li>
+          </ol>
+        </details>
+
+        <div class="card tip">
+          <div class="card-title">💡 Tips críticos</div>
+          <ul>
+            <li>El orden de columnas es: <code>name, age, team, pace, shooting, passing, dribbling, position, direction, joined, contract, preferred_foot, international_rep, wage</code>.</li>
+            <li><code>age</code>, <code>pace</code>, <code>shooting</code>, <code>passing</code>, <code>dribbling</code>, <code>international_rep</code>, <code>wage</code> son <strong>enteros</strong> → usa <code>int(...)</code>.</li>
+            <li><code>joined</code> y <code>contract</code> se guardan como <strong>strings</strong> (NO conviertas a entero aunque parezca un año).</li>
+          </ul>
+        </div>
+
+        <div class="card danger">
+          <div class="card-title">⚠️ Errores frecuentes</div>
+          <ul>
+            <li>Olvidar saltar el encabezado → tendrás una "selección" llamada "team".</li>
+            <li>Olvidar <code>.strip()</code> → los strings quedan con <code>\n</code> al final.</li>
+            <li>Hacer <code>int(linea.split(",")[2])</code> sobre <code>team</code> que es texto.</li>
+            <li>Sobrescribir la lista cuando la selección ya existe.</li>
+          </ul>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">cargar_cupimundial.py</div></div>
+          <textarea data-editor="reto-1">def cargar_cupimundial(ruta_archivo):
+    cupimundial = {}
+    archivo = open(ruta_archivo, "r", encoding="utf-8")
+    archivo.readline()  # saltar encabezado
+
+    linea = archivo.readline().strip()
+    while linea != "":
+        c = linea.split(",")
+        jugador = {
+            "name": c[0],
+            "age": int(c[1]),
+            "team": c[2],
+            "pace": int(c[3]),
+            "shooting": int(c[4]),
+            "passing": int(c[5]),
+            "dribbling": int(c[6]),
+            "position": c[7],
+            "direction": c[8],
+            "joined": c[9],
+            "contract": c[10],
+            "preferred_foot": c[11],
+            "international_rep": int(c[12]),
+            "wage": int(c[13]),
+        }
+        team = jugador["team"]
+
+        # TODO: agregar el jugador a la selección correspondiente.
+        # Pista: si team no está en cupimundial, crea una lista nueva.
+        ___
+
+        linea = archivo.readline().strip()
+
+    archivo.close()
+    return cupimundial
+
+
+# Probar:
+data = cargar_cupimundial("mini.csv")
+print("Selecciones:", list(data.keys())[:5])
+print("Jugadores en Argentina:", len(data.get("Argentina", [])))</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-1">✓ Validar</button>
+            <button class="btn primary" data-run="reto-1">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-1">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-1">—</div>
+          <div class="feedback" data-feedback="reto-1"></div>
+        </div>
+      </div>
+
+      <!-- Reto 2 -->
+      <div class="card">
+        <div class="step-badge">Paso 2 / 9</div>
+        <h2><code>buscar_jugadores_por_posicion_salario(cupimundial, posicion, salario_maximo)</code></h2>
+        <p><strong>Objetivo:</strong> retornar la lista de jugadores que juegan en una posición y cuyo salario es ≤ <code>salario_maximo</code>.</p>
+
+        <details>
+          <summary>🧠 Pasos sugeridos</summary>
+          <ol>
+            <li>Crear lista vacía <code>resultado = []</code>.</li>
+            <li>Recorrer cada selección y luego cada jugador.</li>
+            <li>Comparar la posición <strong>en minúsculas</strong> (no sensible a mayúsculas).</li>
+            <li>Verificar <code>jugador["wage"] &lt;= salario_maximo</code>.</li>
+            <li>Si cumple ambas, agregarlo a la lista.</li>
+            <li>Devolver la lista.</li>
+          </ol>
+        </details>
+
+        <div class="card tip">
+          <div class="card-title">💡 Comparar sin importar mayúsculas</div>
+          <p>Convierte ambos lados a <code>.lower()</code>:</p>
+          <pre class="codeblock"><span class="kw">if</span> jugador[<span class="str">"position"</span>].<span class="fn">lower</span>() == posicion.<span class="fn">lower</span>():</pre>
+        </div>
+
+        <div class="card danger">
+          <div class="card-title">⚠️ Errores comunes</div>
+          <ul>
+            <li>Comparar con <code>==</code> sin <code>.lower()</code> → "Winger" != "winger".</li>
+            <li>Usar <code>&lt;</code> en lugar de <code>&lt;=</code> para el salario.</li>
+            <li>Devolver el primer jugador en lugar de TODOS los que cumplen.</li>
+          </ul>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">buscar_jugadores.py</div></div>
+          <textarea data-editor="reto-2">def buscar_jugadores_por_posicion_salario(cupimundial, posicion, salario_maximo):
+    resultado = []
+    for seleccion in cupimundial:
+        for jugador in cupimundial[seleccion]:
+            if ___ and ___:
+                resultado.append(jugador)
+    return resultado
+
+
+# Probar (los datos ya están cargados como 'data' del paso anterior, o crea un mini ejemplo):
+data = {
+    "Argentina": [
+        {"name": "Messi", "position": "Winger", "wage": 320000},
+        {"name": "Otamendi", "position": "Defender", "wage": 90000}
+    ],
+    "Colombia": [
+        {"name": "James", "position": "Midfielder", "wage": 150000},
+        {"name": "Cuadrado", "position": "Winger", "wage": 100000}
+    ]
+}
+
+res = buscar_jugadores_por_posicion_salario(data, "winger", 200000)
+print([j["name"] for j in res])  # ['Cuadrado']</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-2">✓ Validar</button>
+            <button class="btn primary" data-run="reto-2">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-2">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-2">—</div>
+          <div class="feedback" data-feedback="reto-2"></div>
+        </div>
+      </div>
+
+      <!-- Reto 3 -->
+      <div class="card">
+        <div class="step-badge">Paso 3 / 9</div>
+        <h2><code>buscar_jugador_con_contrato_mas_antiguo(cupimundial)</code></h2>
+        <p><strong>Objetivo:</strong> encontrar el jugador con la <code>joined</code> más antigua (fecha menor).</p>
+
+        <details>
+          <summary>🧠 Pasos</summary>
+          <ol>
+            <li>Inicializar <code>mas_antiguo = {}</code>.</li>
+            <li>Recorrer todos los jugadores.</li>
+            <li>Si <code>mas_antiguo</code> está vacío, asignar el actual.</li>
+            <li>Si la fecha del actual es <strong>menor</strong> que la del guardado, reemplazar.</li>
+          </ol>
+        </details>
+
+        <div class="card tip">
+          <div class="card-title">💡 Comparar fechas en formato YYYY-MM-DD</div>
+          <p>Como las fechas tienen formato fijo, puedes compararlas como strings: <code>"2014-07-01" &lt; "2021-08-10"</code> es <code>True</code> ✅</p>
+        </div>
+
+        <div class="card danger">
+          <div class="card-title">⚠️ Trampa típica</div>
+          <ul>
+            <li>Usar <code>&gt;</code> en lugar de <code>&lt;</code>: te quedaría el <strong>más reciente</strong>, no el más antiguo.</li>
+            <li>Olvidar inicializar antes del bucle.</li>
+          </ul>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">contrato_mas_antiguo.py</div></div>
+          <textarea data-editor="reto-3">def buscar_jugador_con_contrato_mas_antiguo(cupimundial):
+    mas_antiguo = {}
+    for seleccion in cupimundial:
+        for jugador in cupimundial[seleccion]:
+            if mas_antiguo == {} or jugador["joined"] ___ mas_antiguo["joined"]:
+                mas_antiguo = jugador
+    return mas_antiguo
+
+
+data = {
+    "A": [{"name": "X", "joined": "2018-01-01"},
+          {"name": "Y", "joined": "2014-07-01"}],
+    "B": [{"name": "Z", "joined": "2021-08-10"}]
+}
+print(buscar_jugador_con_contrato_mas_antiguo(data)["name"])  # Y</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-3">✓ Validar</button>
+            <button class="btn primary" data-run="reto-3">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-3">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-3">—</div>
+          <div class="feedback" data-feedback="reto-3"></div>
+        </div>
+      </div>
+
+      <!-- Reto 4 -->
+      <div class="card">
+        <div class="step-badge">Paso 4 / 9</div>
+        <h2><code>obtener_salario_total_jugadores_posicion(cupimundial, posicion)</code></h2>
+        <p><strong>Objetivo:</strong> sumar el <code>wage</code> de todos los jugadores en cierta posición (no sensible a mayúsculas).</p>
+
+        <div class="card tip">
+          <div class="card-title">💡 Patrón acumulador</div>
+          <p>Inicializa <code>total = 0</code>, recorre, y suma <code>jugador["wage"]</code> cuando la posición coincida (en minúsculas).</p>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">salario_total.py</div></div>
+          <textarea data-editor="reto-4">def obtener_salario_total_jugadores_posicion(cupimundial, posicion):
+    total = ___
+    for seleccion in cupimundial:
+        for jugador in cupimundial[seleccion]:
+            if ___:
+                total = ___
+    return total
+
+
+data = {
+    "A": [{"position": "Winger", "wage": 100}, {"position": "Defender", "wage": 50}],
+    "B": [{"position": "winger", "wage": 200}]
+}
+print(obtener_salario_total_jugadores_posicion(data, "Winger"))  # 300</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-4">✓ Validar</button>
+            <button class="btn primary" data-run="reto-4">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-4">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-4">—</div>
+          <div class="feedback" data-feedback="reto-4"></div>
+        </div>
+      </div>
+
+      <!-- Reto 5 -->
+      <div class="card">
+        <div class="step-badge">Paso 5 / 9</div>
+        <h2><code>obtener_posicion_mas_costosa(cupimundial)</code></h2>
+        <p><strong>Objetivo:</strong> identificar qué posición acumula el mayor salario total. Devolver <code>{"posicion": ..., "salario_total": ...}</code> con la posición en minúsculas.</p>
+
+        <details>
+          <summary>🧠 Estrategia recomendada (¡evita duplicar código!)</summary>
+          <ol>
+            <li>Recolecta todas las posiciones únicas (en minúsculas).</li>
+            <li>Para cada posición, llama a <code>obtener_salario_total_jugadores_posicion</code> (¡reutiliza!).</li>
+            <li>Quédate con la de mayor salario.</li>
+          </ol>
+        </details>
+
+        <div class="card tip">
+          <div class="card-title">💡 Composición de funciones</div>
+          <p>El proyecto pide explícitamente <strong>evitar duplicar código</strong>. Usar la función del paso 4 dentro de esta es lo correcto.</p>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">posicion_mas_costosa.py</div></div>
+          <textarea data-editor="reto-5">def obtener_salario_total_jugadores_posicion(cupimundial, posicion):
+    total = 0
+    for seleccion in cupimundial:
+        for jugador in cupimundial[seleccion]:
+            if jugador["position"].lower() == posicion.lower():
+                total += jugador["wage"]
+    return total
+
+
+def obtener_posicion_mas_costosa(cupimundial):
+    resultado = {"posicion": "", "salario_total": 0}
+    posiciones_vistas = []
+    for seleccion in cupimundial:
+        for jugador in cupimundial[seleccion]:
+            pos = jugador["position"].lower()
+            if pos not in posiciones_vistas:
+                posiciones_vistas.append(pos)
+                total = obtener_salario_total_jugadores_posicion(cupimundial, pos)
+                if total ___ resultado["salario_total"]:
+                    resultado["posicion"] = pos
+                    resultado["salario_total"] = total
+    return resultado
+
+
+data = {
+    "A": [{"position": "Winger", "wage": 100}, {"position": "Defender", "wage": 50}],
+    "B": [{"position": "Winger", "wage": 200}, {"position": "Striker", "wage": 80}]
+}
+print(obtener_posicion_mas_costosa(data))</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-5">✓ Validar</button>
+            <button class="btn primary" data-run="reto-5">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-5">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-5">—</div>
+          <div class="feedback" data-feedback="reto-5"></div>
+        </div>
+      </div>
+
+      <!-- Reto 6 -->
+      <div class="card">
+        <div class="step-badge">Paso 6 / 9</div>
+        <h2><code>crear_hashtag_para_jugadores(cupimundial)</code></h2>
+        <p><strong>Objetivo:</strong> agregar a cada jugador la llave <code>"hashtag"</code> con formato <code>#Vamos_[primer_nombre]_[seleccion]_[anio_inicio]_[anio_fin]</code> (todo en minúsculas).</p>
+
+        <details>
+          <summary>🧠 Cómo armar el hashtag</summary>
+          <ul>
+            <li>Primer nombre: <code>jugador["name"].split(" ")[0].lower()</code></li>
+            <li>Selección en minúsculas: <code>seleccion.lower()</code></li>
+            <li>Año de inicio: <code>jugador["joined"].split("-")[0]</code></li>
+            <li>Año de fin: <code>jugador["contract"]</code> (ya es solo el año)</li>
+            <li>Únelos con <code>+</code> y <code>"_"</code> entre cada parte. Empieza con <code>"#Vamos_"</code>.</li>
+          </ul>
+        </details>
+
+        <div class="card danger">
+          <div class="card-title">⚠️ Cuidado</div>
+          <ul>
+            <li>Esta función NO retorna nada (<code>return None</code>). Modifica el diccionario en sitio.</li>
+            <li>Es <code>#Vamos</code> con V mayúscula, ¡no en minúsculas!</li>
+          </ul>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">hashtag.py</div></div>
+          <textarea data-editor="reto-6">def crear_hashtag_para_jugadores(cupimundial):
+    for seleccion in cupimundial:
+        for jugador in cupimundial[seleccion]:
+            primer_nombre = ___
+            anio_inicio = ___
+            anio_fin = ___
+            jugador["hashtag"] = "#Vamos_" + primer_nombre + "_" + seleccion.lower() + "_" + anio_inicio + "_" + anio_fin
+
+
+data = {
+    "Argentina": [{"name": "Lionel Messi", "joined": "2021-08-10", "contract": "2026"}]
+}
+crear_hashtag_para_jugadores(data)
+print(data["Argentina"][0]["hashtag"])  # #Vamos_lionel_argentina_2021_2026</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-6">✓ Validar</button>
+            <button class="btn primary" data-run="reto-6">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-6">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-6">—</div>
+          <div class="feedback" data-feedback="reto-6"></div>
+        </div>
+      </div>
+
+      <!-- Reto 7 -->
+      <div class="card">
+        <div class="step-badge">Paso 7 / 9</div>
+        <h2><code>buscar_primer_jugador_reputacion_5(cupimundial, seleccion)</code></h2>
+        <p><strong>Objetivo:</strong> en una selección dada (sensible a mayúsculas), encontrar el primer jugador con <code>international_rep == 5</code>.</p>
+
+        <div class="card tip">
+          <div class="card-title">💡 Recorrido parcial</div>
+          <p>Apenas encuentres uno, <strong>retorna inmediatamente</strong>. No sigas recorriendo. Esto es lo que el proyecto llama <em>"recorrido parcial"</em>.</p>
+        </div>
+
+        <div class="card danger">
+          <div class="card-title">⚠️ Trampa</div>
+          <ul>
+            <li>Si la selección no existe en el diccionario, debes retornar <code>{}</code>, no error.</li>
+            <li>Verifica con <code>if seleccion in cupimundial</code> antes de iterar.</li>
+          </ul>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">reputacion_5.py</div></div>
+          <textarea data-editor="reto-7">def buscar_primer_jugador_reputacion_5(cupimundial, seleccion):
+    if seleccion ___ cupimundial:
+        for jugador in cupimundial[seleccion]:
+            if jugador["international_rep"] ___:
+                return ___
+    return {}
+
+
+data = {
+    "Argentina": [
+        {"name": "X", "international_rep": 4},
+        {"name": "Messi", "international_rep": 5},
+        {"name": "Y", "international_rep": 5}
+    ]
+}
+print(buscar_primer_jugador_reputacion_5(data, "Argentina")["name"])  # Messi
+print(buscar_primer_jugador_reputacion_5(data, "Brasil"))  # {}</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-7">✓ Validar</button>
+            <button class="btn primary" data-run="reto-7">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-7">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-7">—</div>
+          <div class="feedback" data-feedback="reto-7"></div>
+        </div>
+      </div>
+
+      <!-- Reto 8 -->
+      <div class="card">
+        <div class="step-badge">Paso 8 / 9</div>
+        <h2><code>recomendar_jugador_destacado(...)</code></h2>
+        <p><strong>Objetivo:</strong> recomendar el primer jugador que cumple TODOS los criterios:</p>
+        <ul>
+          <li>Pertenece a la <code>seleccion</code> dada.</li>
+          <li>Juega en la posición más costosa (paso 5).</li>
+          <li><code>edad_minima &lt;= age &lt;= edad_maxima</code></li>
+          <li><code>international_rep &gt;= reputacion_minima</code></li>
+          <li><code>preferred_foot</code> coincide con el dado (ignora mayúsculas).</li>
+        </ul>
+
+        <div class="card tip">
+          <div class="card-title">💡 Composición</div>
+          <p>Llama a <code>obtener_posicion_mas_costosa(cupimundial)</code> para obtener la posición. Luego filtra dentro de la selección.</p>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">jugador_destacado.py</div></div>
+          <textarea data-editor="reto-8">def obtener_salario_total_jugadores_posicion(cupimundial, posicion):
+    total = 0
+    for s in cupimundial:
+        for j in cupimundial[s]:
+            if j["position"].lower() == posicion.lower():
+                total += j["wage"]
+    return total
+
+def obtener_posicion_mas_costosa(cupimundial):
+    resultado = {"posicion": "", "salario_total": 0}
+    vistas = []
+    for s in cupimundial:
+        for j in cupimundial[s]:
+            p = j["position"].lower()
+            if p not in vistas:
+                vistas.append(p)
+                t = obtener_salario_total_jugadores_posicion(cupimundial, p)
+                if t > resultado["salario_total"]:
+                    resultado = {"posicion": p, "salario_total": t}
+    return resultado
+
+
+def recomendar_jugador_destacado(cupimundial, seleccion, edad_minima, edad_maxima, reputacion_minima, pie_preferido):
+    pos_costosa = obtener_posicion_mas_costosa(cupimundial)["posicion"]
+    if seleccion in cupimundial:
+        for jugador in cupimundial[seleccion]:
+            if (jugador["position"].lower() == pos_costosa
+                and ___
+                and jugador["age"] <= edad_maxima
+                and jugador["international_rep"] >= reputacion_minima
+                and jugador["preferred_foot"].lower() == ___):
+                return jugador
+    return {}
+
+
+data = {
+    "Argentina": [
+        {"name": "Messi", "position": "Winger", "age": 36, "international_rep": 5, "preferred_foot": "Left", "wage": 320000},
+        {"name": "Di María", "position": "Winger", "age": 35, "international_rep": 4, "preferred_foot": "Right", "wage": 180000}
+    ],
+    "Brasil": [
+        {"name": "Vinicius", "position": "Winger", "age": 23, "international_rep": 5, "preferred_foot": "Right", "wage": 250000}
+    ]
+}
+print(recomendar_jugador_destacado(data, "Argentina", 30, 40, 5, "left")["name"])  # Messi</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-8">✓ Validar</button>
+            <button class="btn primary" data-run="reto-8">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-8">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-8">—</div>
+          <div class="feedback" data-feedback="reto-8"></div>
+        </div>
+      </div>
+
+      <!-- Reto 9 -->
+      <div class="card">
+        <div class="step-badge">Paso 9 / 9</div>
+        <h2><code>buscar_jugadores_juegan_en_posiciones(cupimundial)</code></h2>
+        <p><strong>Objetivo:</strong> devolver un diccionario donde cada llave es una posición (en minúsculas) y el valor es la lista de nombres de jugadores que juegan ahí.</p>
+
+        <details>
+          <summary>🧠 Pasos</summary>
+          <ol>
+            <li>Crear diccionario vacío <code>resultado = {}</code>.</li>
+            <li>Recorrer todos los jugadores.</li>
+            <li>Tomar la posición en minúsculas.</li>
+            <li>Si NO está como llave, crearla con lista vacía.</li>
+            <li>Si el nombre del jugador no está en la lista (¡sin duplicados!), agregarlo.</li>
+          </ol>
+        </details>
+
+        <div class="card danger">
+          <div class="card-title">⚠️ Atención</div>
+          <ul>
+            <li>Las posiciones DEBEN ir en minúsculas como llaves.</li>
+            <li>Los nombres se mantienen tal como están (no <code>.lower()</code>).</li>
+            <li>No puede haber nombres duplicados en la misma posición.</li>
+          </ul>
+        </div>
+
+        <div class="editor">
+          <div class="editor-head"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div><div class="label">jugadores_por_posicion.py</div></div>
+          <textarea data-editor="reto-9">def buscar_jugadores_juegan_en_posiciones(cupimundial):
+    resultado = {}
+    for seleccion in cupimundial:
+        for jugador in cupimundial[seleccion]:
+            pos = jugador["position"].___()
+            if pos ___ resultado:
+                resultado[pos] = []
+            if jugador["name"] not in resultado[pos]:
+                resultado[pos].append(jugador["name"])
+    return resultado
+
+
+data = {
+    "A": [{"name": "Messi", "position": "Winger"}, {"name": "Otamendi", "position": "Defender"}],
+    "B": [{"name": "James", "position": "Midfielder"}, {"name": "Cuadrado", "position": "winger"}]
+}
+print(buscar_jugadores_juegan_en_posiciones(data))</textarea>
+          <div class="editor-actions">
+            <button class="btn success" data-validate="reto-9">✓ Validar</button>
+            <button class="btn primary" data-run="reto-9">▶ Ejecutar</button>
+            <button class="btn warn" data-solution="reto-9">Ver solución guiada</button>
+          </div>
+          <div class="output" data-output="reto-9">—</div>
+          <div class="feedback" data-feedback="reto-9"></div>
+        </div>
+      </div>
+
+      <div class="card info">
+        <div class="card-title">🎉 ¡Felicitaciones!</div>
+        <p>Has resuelto las 9 funciones del módulo de lógica. En tu proyecto real (Spyder), pondrás todo este código en <code>cupimundial.py</code> y luego completarás las funciones de consola (TODOs 10-15) en <code>consola_cupimundial.py</code>. Esas son <strong>fáciles</strong>: piden datos al usuario con <code>input()</code> y llaman a las funciones que ya construiste.</p>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-9">← Anterior</button>
+        <button class="btn primary" data-go="lesson-11">Quiz Final →</button>
+      </div>
+    </section>
+
+    <!-- ============ LESSON 11: Quiz ============ -->
+    <section id="lesson-11" class="lesson">
+      <span class="lesson-tag">Quiz final</span>
+      <h1>📝 Quiz · 10 preguntas</h1>
+      <p>Pon a prueba lo aprendido. Selecciona <strong>una opción</strong> por pregunta. Al final podrás ver tu puntaje y la solución de cada pregunta.</p>
+
+      <div id="quiz-container"></div>
+
+      <div style="display:flex; gap:10px; margin-top:18px;">
+        <button id="quiz-submit" class="btn primary">Calificar quiz</button>
+        <button id="quiz-reveal" class="btn warn">Mostrar soluciones</button>
+        <button id="quiz-reset" class="btn ghost">Reiniciar</button>
+      </div>
+
+      <div id="quiz-result" class="card info" style="margin-top:20px; display:none;">
+        <div class="card-title">Resultado</div>
+        <p>Tu puntaje: <span id="quiz-score">—</span></p>
+        <p id="quiz-message"></p>
+      </div>
+
+      <div class="pager">
+        <button class="btn ghost" data-go="lesson-10">← Anterior</button>
+        <button class="btn primary" data-go="lesson-0">Volver al inicio</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Pyodide -->
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/exercises.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
